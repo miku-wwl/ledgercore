@@ -79,9 +79,11 @@ class LedgerCoreObservabilityPostgresIntegrationTests {
                 .map(tag -> tag.getKey()).collect(Collectors.toSet());
         assertThat(tagKeys).doesNotContain("customerId", "accountId", "organizationId", "paymentId",
                 "payrollBatchId", "correlationId", "idempotencyKey", "beneficiary");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM pg_indexes WHERE indexname = ?", Integer.class,
+        // Other integration fixtures migrate the same indexes under separate schemas.
+        String indexCount = "SELECT count(*) FROM pg_indexes WHERE schemaname = current_schema() AND indexname = ?";
+        assertThat(jdbc.queryForObject(indexCount, Integer.class,
                 "ix_payroll_item_results_pending_batch_item")).isZero();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM pg_indexes WHERE indexname = ?", Integer.class,
+        assertThat(jdbc.queryForObject(indexCount, Integer.class,
                 "ix_payroll_item_results_pending")).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE version = '11' AND success",
                 Integer.class)).isEqualTo(1);
