@@ -9,6 +9,7 @@ async function register(page: import('@playwright/test').Page, name: string, ema
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
 }
 
 async function openAccount(page: import('@playwright/test').Page, name: string) {
@@ -52,8 +53,10 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
   await page.getByRole('button', { name: 'Make another transfer' }).click()
 
   let droppedTransferId = ''
+  const recoveryKeys: string[] = []
   let dropFirstTransferResponse = true
   await page.route('**/api/transfers', async (route) => {
+    recoveryKeys.push(route.request().headers()['idempotency-key'])
     if (dropFirstTransferResponse) {
       dropFirstTransferResponse = false
       const response = await route.fetch()
@@ -68,7 +71,10 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
 
   await page.getByLabel('Amount').fill('25.00')
   await page.getByRole('button', { name: 'Review transfer' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: /Confirm transfer/ }).click()
+  await page.getByRole('dialog').getByRole('button', { name: /Confirm transfer/ }).evaluate((button: HTMLButtonElement) => {
+    button.click()
+    button.click()
+  })
   await expect(page.getByRole('alert').getByText('Transfer result unknown')).toBeVisible()
   await expect(page.getByRole('alert')).toContainText('original request is saved')
 
@@ -77,6 +83,7 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
   await page.getByRole('button', { name: 'Check the saved transfer' }).click()
   await expect(page.getByRole('heading', { name: 'Transfer complete' })).toBeVisible()
   await expect(page.getByText(droppedTransferId)).toBeVisible()
+  expect(recoveryKeys).toEqual([expect.any(String), recoveryKeys[0]])
 
   await page.getByRole('button', { name: 'Make another transfer' }).click()
   await page.getByLabel('Amount').fill('1.00')
@@ -139,4 +146,135 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
   await page.keyboard.press('Escape')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await page.screenshot({ path: test.info().outputPath('banking-dashboard-mobile.png'), fullPage: false })
+})
+
+const legacyStorageKey = 'ledgercore.pending-transfer.v1'
+
+test('keeps an unowned legacy request quarantined across account switches', async ({ page }) => {
+  const aliceEmail = `legacy-alice-${crypto.randomUUID()}@example.test`
+  await register(page, 'Alex Legacy', aliceEmail)
+  await openAccount(page, 'Old owner everyday')
+  await openAccount(page, 'Old owner savings')
+  const accounts = await (await page.request.get('/api/accounts')).json()
+  const session = await (await page.request.get('/api/auth/me')).json()
+  const raw = JSON.stringify({
+    intent: { sourceAccountId: accounts[0].id, targetAccountId: accounts[1].id, amount: '77.43' },
+    idempotencyKey: 'quarantined-previous-key',
+  })
+  await page.evaluate(({ slot, value }) => sessionStorage.setItem(slot, value), { slot: legacyStorageKey, value: raw })
+
+  const requests: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/transfers') {
+      requests.push(request.postDataJSON().amount)
+    }
+  })
+  await page.goto('/transfer')
+  const review = page.getByRole('button', { name: 'Review transfer' })
+  await expect(page.getByText('Unverified saved transfer')).toBeVisible()
+  await expect(review).toBeDisabled()
+  await expect(page.getByLabel('Amount')).toHaveValue('')
+  await expect(page.getByRole('button', { name: 'Check the saved transfer' })).toHaveCount(0)
+  await page.screenshot({ path: test.info().outputPath('legacy-gate.png'), fullPage: true })
+
+  await page.getByRole('link', { name: 'Review my transaction history' }).click()
+  await expect(page.getByRole('heading', { name: 'Transaction history' })).toBeVisible()
+  await expect(page.getByLabel('Choose account for transaction history')).toContainText('Old owner everyday')
+  await page.getByRole('link', { name: 'Transfer', exact: true }).click()
+  await page.getByRole('button', { name: 'Acknowledge and continue' }).click()
+  const acknowledgement = page.getByRole('dialog', { name: 'Continue to a separate transfer?' })
+  await expect(acknowledgement).toContainText('remains unknown')
+  await page.screenshot({ path: test.info().outputPath('legacy-acknowledgement.png'), fullPage: true })
+  await acknowledgement.getByRole('button', { name: 'Cancel' }).click()
+  await expect(review).toBeDisabled()
+  await page.getByRole('button', { name: 'Acknowledge and continue' }).click()
+  await acknowledgement.getByRole('button', { name: 'Continue to a separate transfer' }).click()
+  await expect(review).toBeEnabled()
+  expect(requests).toEqual([])
+
+  await page.getByLabel('From account').selectOption({ label: 'Old owner everyday · NZ$1,000.00' })
+  await page.getByLabel('To account').selectOption({ label: 'Old owner savings' })
+  await page.getByLabel('Amount').fill('13.79')
+  await review.click()
+  await page.getByRole('button', { name: 'Confirm transfer' }).click()
+  await expect(page.getByRole('heading', { name: 'Transfer complete' })).toBeVisible()
+  expect(requests).toEqual(['13.79'])
+
+  const scoped = `ledgercore.pending-transfer.v2:${session.id}`
+  await page.evaluate(({ slot, value }) => sessionStorage.setItem(slot, value), {
+    slot: scoped, value: JSON.stringify({ ...JSON.parse(raw), customerId: session.id }),
+  })
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
+  await register(page, 'Robin Legacy', `legacy-robin-${crypto.randomUUID()}@example.test`)
+  await openAccount(page, 'Other owner everyday')
+  await openAccount(page, 'Other owner savings')
+  await page.getByRole('link', { name: 'Transfer', exact: true }).click()
+  await expect(page.getByText('Unverified saved transfer')).toBeVisible()
+  await expect(review).toBeDisabled()
+  await expect(page.getByLabel('Amount')).toHaveValue('')
+  await expect(page.getByLabel('From account')).not.toContainText('Old owner')
+  await expect(page.getByRole('button', { name: 'Check the saved transfer' })).toHaveCount(0)
+  await expect(page.locator('main')).not.toContainText('quarantined-previous-key')
+  await page.getByRole('link', { name: 'Review my transaction history' }).click()
+  await expect(page.getByLabel('Choose account for transaction history')).not.toContainText('Old owner')
+
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
+  await page.getByLabel('Email').fill(aliceEmail)
+  await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await page.getByRole('link', { name: 'Transfer', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Check the saved transfer' })).toBeVisible()
+  await expect(review).toBeDisabled()
+  expect(await page.evaluate((slot) => sessionStorage.getItem(slot), legacyStorageKey)).toBe(raw)
+  expect(requests).toEqual(['13.79'])
+})
+
+test('retains malformed legacy bytes when account history is unavailable', async ({ page }) => {
+  await register(page, 'Offline history', `legacy-offline-${crypto.randomUUID()}@example.test`)
+  await openAccount(page, 'History everyday')
+  await openAccount(page, 'History savings')
+  const malformed = '{"not-readable":'
+  await page.evaluate(({ slot, value }) => sessionStorage.setItem(slot, value), { slot: legacyStorageKey, value: malformed })
+  await page.route('**/api/accounts/*/transactions*', (route) => route.abort('internetdisconnected'))
+  await page.goto('/transfer')
+  await page.getByRole('link', { name: 'Review my transaction history' }).click()
+  await expect(page.getByText('History could not be loaded.')).toBeVisible({ timeout: 10_000 })
+  await page.getByRole('link', { name: 'Transfer', exact: true }).click()
+  await page.getByRole('button', { name: 'Acknowledge and continue' }).click()
+  await expect(page.getByRole('dialog')).toContainText('even if your history is empty or unavailable')
+  await page.getByRole('button', { name: 'Continue to a separate transfer' }).click()
+  await expect(page.getByRole('button', { name: 'Review transfer' })).toBeEnabled()
+  await expect(page.getByText('The saved request remains unverified.')).toBeVisible()
+  expect(await page.evaluate((slot) => sessionStorage.getItem(slot), legacyStorageKey)).toBe(malformed)
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Review transfer' })).toBeDisabled()
+})
+
+test('blocks new transfer confirmation when the original key cannot be saved', async ({ page }) => {
+  await register(page, 'Storage unavailable', `storage-blocked-${crypto.randomUUID()}@example.test`)
+  await openAccount(page, 'Storage everyday')
+  await openAccount(page, 'Storage savings')
+  const transfers: string[] = []
+  page.on('request', (request) => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/transfers') {
+      transfers.push(request.url())
+    }
+  })
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('ledgercore.pending-transfer.v2:')) throw new DOMException('Blocked', 'QuotaExceededError')
+      setItem.call(this, key, value)
+    }
+  })
+  await page.goto('/transfer')
+  await page.getByLabel('From account').selectOption({ label: 'Storage everyday · NZ$1,000.00' })
+  await page.getByLabel('To account').selectOption({ label: 'Storage savings' })
+  await page.getByLabel('Amount').fill('1.00')
+  await page.getByRole('button', { name: 'Review transfer' }).click()
+  await page.getByRole('button', { name: 'Confirm transfer' }).click()
+  await expect(page.getByRole('alert')).toContainText('could not save this request')
+  expect(transfers).toEqual([])
 })

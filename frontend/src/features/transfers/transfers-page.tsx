@@ -1,6 +1,7 @@
 import { useCustomer } from '@/features/auth/customer'
 import { useRef, useState, type FormEvent } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import {
   AlertCircle,
   ArrowDown,
@@ -34,20 +35,24 @@ import {
   getTransferAccounts,
   submitTransfer,
   ApiError,
-  type TransferIntent,
   type TransferReceipt,
 } from '@/api/client'
 import { formatNzd, parseNzdToMinorUnits } from '@/lib/money'
 
-const LEGACY_PENDING_KEY = 'ledgercore.pending-transfer.v1'
-const pendingSlot = (customerId: string) =>
-  `ledgercore.pending-transfer.v2:${customerId}`
+import {
+  clearPendingTransfer,
+  readTransferStorage,
+  savePendingTransfer,
+  type StoredIntent,
+} from './pending-transfer'
 
-type StoredIntent = {
-  customerId: string
-  intent: TransferIntent
-  idempotencyKey: string
-}
+const rejectedCodes = new Set([
+  'INVALID_REQUEST',
+  'ACCOUNT_NOT_FOUND',
+  'ACCOUNT_NOT_OPEN',
+  'CORPORATE_APPROVAL_REQUIRED',
+])
+
 type Outcome =
   | 'idle'
   | 'confirming'
@@ -56,31 +61,19 @@ type Outcome =
   | 'success'
   | 'rejected'
 
-function readPendingIntent(customerId: string): StoredIntent | null {
-  try {
-    const value = sessionStorage.getItem(pendingSlot(customerId))
-    if (!value) return null
-    const parsed = JSON.parse(value) as StoredIntent
-    if (
-      parsed.customerId === customerId &&
-      parsed.intent?.sourceAccountId &&
-      parsed.intent?.targetAccountId &&
-      parsed.intent?.amount &&
-      parsed.idempotencyKey
-    )
-      return parsed
-  } catch {
-    sessionStorage.removeItem(pendingSlot(customerId))
-  }
-  return null
-}
-
 export function TransferPage() {
   const { id: customerId } = useCustomer()
   const sending = useRef(false)
-  const [hasUnboundIntent] = useState(
-    () => sessionStorage.getItem(LEGACY_PENDING_KEY) !== null
-  )
+  const acknowledgeButton = useRef<HTMLButtonElement>(null)
+  const historyLink = useRef<HTMLAnchorElement>(null)
+  const reviewButton = useRef<HTMLButtonElement>(null)
+  const [storage, setStorage] = useState(() => readTransferStorage(customerId))
+  const [acknowledged, setAcknowledged] = useState(false)
+  const [acknowledgeOpen, setAcknowledgeOpen] = useState(false)
+  const needsReconciliation =
+    storage.available && (storage.hasLegacy || storage.hasUnreadable)
+  const blocksNewTransfer =
+    !storage.available || (needsReconciliation && !acknowledged)
   const queryClient = useQueryClient()
   const accountsQuery = useQuery({
     queryKey: ['transfer-accounts'],
@@ -89,7 +82,7 @@ export function TransferPage() {
   const accounts = accountsQuery.data ?? []
   const sourceAccounts = accounts.filter((account) => account.canDebit)
   const [pending, setPending] = useState<StoredIntent | null>(() =>
-    readPendingIntent(customerId)
+    storage.available ? storage.pending : null
   )
   const [sourceId, setSourceId] = useState(
     () => pending?.intent.sourceAccountId ?? ''
@@ -113,6 +106,7 @@ export function TransferPage() {
     event.preventDefault()
     setFieldError('')
     setRequestError('')
+    if (blocksNewTransfer) return
     if (pending) {
       setFieldError('Resolve the saved transfer before starting another one.')
       return
@@ -135,7 +129,7 @@ export function TransferPage() {
     setConfirmOpen(true)
   }
 
-  async function sendIntent(saved: StoredIntent) {
+  async function sendIntent(saved: StoredIntent, recovering = false) {
     if (sending.current || saved.customerId !== customerId) return
     sending.current = true
     setOutcome('submitting')
@@ -146,7 +140,7 @@ export function TransferPage() {
         saved.idempotencyKey,
         saved.customerId
       )
-      sessionStorage.removeItem(pendingSlot(customerId))
+      clearPendingTransfer(saved)
       setPending(null)
       setReceipt(result)
       setOutcome('success')
@@ -159,23 +153,22 @@ export function TransferPage() {
     } catch (error) {
       if (
         error instanceof ApiError &&
-        error.status >= 400 &&
-        error.status < 500 &&
-        ![401, 403, 429].includes(error.status)
+        ((error.status === 422 && error.code === 'INSUFFICIENT_FUNDS') ||
+          (!recovering && rejectedCodes.has(error.code ?? '')))
       ) {
-        sessionStorage.removeItem(pendingSlot(customerId))
+        clearPendingTransfer(saved)
         setPending(null)
         setOutcome('rejected')
         setRequestError(
           error.status === 422
             ? 'The source account does not have enough available funds. No transfer was posted.'
-            : error.message
+            : 'LedgerCore rejected the request. Check both accounts and try again.'
         )
       } else {
         setPending(saved)
         setOutcome('unknown')
         setRequestError(
-          'The connection ended before we could confirm the result. The original request is saved in this tab; check it using the same key.'
+          'LedgerCore could not confirm the outcome. The original request is saved in this tab; check it using the same key.'
         )
       }
     } finally {
@@ -184,7 +177,8 @@ export function TransferPage() {
   }
 
   async function confirmAndSend() {
-    if (!source || !target || sending.current) return
+    if (!source || !target || sending.current || pending || blocksNewTransfer)
+      return
     const saved: StoredIntent = {
       customerId,
       intent: {
@@ -194,7 +188,21 @@ export function TransferPage() {
       },
       idempotencyKey: window.crypto.randomUUID(),
     }
-    sessionStorage.setItem(pendingSlot(customerId), JSON.stringify(saved))
+    if (!savePendingTransfer(saved, acknowledged)) {
+      const current = readTransferStorage(customerId)
+      setStorage(current)
+      setConfirmOpen(false)
+      if (current.available && current.pending) {
+        setPending(current.pending)
+        setOutcome('unknown')
+      } else {
+        setOutcome('idle')
+        setFieldError(
+          'LedgerCore could not save this request. Refresh this tab before confirming a transfer.'
+        )
+      }
+      return
+    }
     setPending(saved)
     setConfirmOpen(false)
     await sendIntent(saved)
@@ -222,14 +230,40 @@ export function TransferPage() {
         </p>
       </div>
 
-      {hasUnboundIntent && (
-        <Alert role='status'>
-          <AlertTitle>Previous-version transfer needs verification</AlertTitle>
+      {!storage.available && (
+        <Alert role='alert' variant='destructive'>
+          <AlertTitle>Transfer storage is unavailable</AlertTitle>
           <AlertDescription>
-            Check the account history for the earlier transfer before submitting
-            a new one. Its saved request does not carry a verified customer
-            identity.
+            Enable session storage and reload before starting a transfer. You
+            can still review your account history.
           </AlertDescription>
+        </Alert>
+      )}
+
+      {needsReconciliation && (
+        <Alert role='status'>
+          <AlertTitle>Unverified saved transfer</AlertTitle>
+          <AlertDescription>
+            Review your account history for any posted transfers. The saved
+            request remains unverified. Keep any new transfer separate from that
+            request.
+          </AlertDescription>
+          <div className='col-start-2 mt-2 flex flex-wrap gap-2'>
+            <Button asChild variant='outline' size='sm'>
+              <Link to='/history' ref={historyLink}>
+                Review my transaction history
+              </Link>
+            </Button>
+            {!acknowledged && (
+              <Button
+                ref={acknowledgeButton}
+                size='sm'
+                onClick={() => setAcknowledgeOpen(true)}
+              >
+                Acknowledge and continue
+              </Button>
+            )}
+          </div>
         </Alert>
       )}
 
@@ -243,7 +277,7 @@ export function TransferPage() {
                 'This tab has a saved transfer that has not been confirmed yet. Retry with the same intent and key to recover the original receipt.'}
             </AlertDescription>
             <div className='mt-3 flex flex-wrap items-center gap-3 [&_span]:inline-flex [&_span]:items-center [&_span]:gap-1 [&_span]:text-xs'>
-              <Button onClick={() => sendIntent(pending)}>
+              <Button onClick={() => sendIntent(pending, true)}>
                 Check the saved transfer
               </Button>
               <span>
@@ -420,9 +454,10 @@ export function TransferPage() {
                   </p>
                 )}
                 <Button
+                  ref={reviewButton}
                   className='justify-self-start'
                   type='submit'
-                  disabled={Boolean(pending)}
+                  disabled={Boolean(pending) || blocksNewTransfer}
                 >
                   Review transfer <ArrowRight size={17} />
                 </Button>
@@ -482,6 +517,48 @@ export function TransferPage() {
         </div>
       )}
 
+      {needsReconciliation && (
+        <Dialog open={acknowledgeOpen} onOpenChange={setAcknowledgeOpen}>
+          <DialogContent
+            onCloseAutoFocus={(event) => {
+              event.preventDefault()
+              const next =
+                acknowledged && !pending
+                  ? reviewButton.current
+                  : acknowledgeButton.current
+              const fallback = next ?? historyLink.current
+              fallback?.focus()
+            }}
+          >
+            <DialogHeader>
+              <DialogTitle>Continue to a separate transfer?</DialogTitle>
+              <DialogDescription>
+                Account history lists posted transactions you can access. The
+                result of this saved request remains unknown, even if your
+                history is empty or unavailable. Acknowledge this only if you
+                intend to make a separate transfer during this visit.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button
+                variant='outline'
+                onClick={() => setAcknowledgeOpen(false)}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => {
+                  setAcknowledged(true)
+                  setAcknowledgeOpen(false)
+                }}
+              >
+                Continue to a separate transfer
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
+
       <Dialog
         open={confirmOpen}
         onOpenChange={(open) => {
@@ -525,7 +602,11 @@ export function TransferPage() {
             >
               Go back
             </Button>
-            <Button type='button' onClick={confirmAndSend}>
+            <Button
+              type='button'
+              disabled={blocksNewTransfer}
+              onClick={confirmAndSend}
+            >
               Confirm transfer <ArrowRight size={17} />
             </Button>
           </DialogFooter>
