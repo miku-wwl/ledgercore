@@ -52,9 +52,9 @@ async function register(page: Page, name: string, email: string) {
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByLabel('Your name').fill(name)
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Your money, in view.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
 }
 
 test('main screens expose named controls, landmarks, headings, language and unique ids', async ({ page, browser }) => {
@@ -102,7 +102,7 @@ test('main screens expose named controls, landmarks, headings, language and uniq
     await expect(operator.getByRole('link', { name: /Everyday account/ })).toBeVisible()
 
     for (const [screen, path, heading] of [
-      ['Dashboard', '/', 'Your money, in view.'], ['Transfer', '/transfer', 'Make a transfer'],
+      ['Dashboard', '/', 'Banking overview'], ['Transfer', '/transfer', 'Make a transfer'],
       ['History', '/history', 'Transaction history'], ['Organizations', '/organizations', 'Organizations'],
       ['Payroll', '/payroll', 'Payroll'], ['Payments', '/payments', 'Payments'], ['Operations', '/operations', 'Operations console'],
     ] as const) {

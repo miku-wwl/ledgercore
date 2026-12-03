@@ -75,15 +75,18 @@ $env:LEDGERCORE_TEST_DB_PASSWORD = 'choose-a-test-password'
 
 ```powershell
 cd .\frontend
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Vite 将 `/api` 代理到本机 Spring Boot 服务。浏览器验收需要已安装 Chromium，并且后端与隔离测试数据库可用：
 
 ```powershell
-npm run build
-npm run test:e2e
+pnpm lint
+pnpm exec playwright install chromium
+pnpm test
+pnpm build
+pnpm test:e2e
 ```
 
 Playwright 会检查注册、开户、CSRF、转账失败、提交后响应丢失与原键恢复、历史分页、账本对账、跨客户 404、登出/登录及窄屏布局。

@@ -1,6 +1,4 @@
 import { expect, test, type Page } from '@playwright/test'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
 
 const password = 'LedgerCore-E2E-Password!'
 const captureScreenshots = process.env.E11_CAPTURE_SCREENSHOTS === '1'
@@ -10,9 +8,9 @@ async function register(page: Page, name: string, email: string) {
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByLabel('Your name').fill(name)
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Your money, in view.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
 }
 
 async function createOrganization(page: Page, displayName: string) {
@@ -70,9 +68,7 @@ async function csrfPostStatus(page: Page, path: string) {
 
 async function screenshot(page: Page, name: string) {
   if (!captureScreenshots) return
-  const directory = resolve(process.cwd(), '../evidence/round3/e11/screenshots')
-  await mkdir(directory, { recursive: true })
-  await page.screenshot({ path: resolve(directory, name) })
+  await page.screenshot({ path: test.info().outputPath(name) })
 }
 
 test('maker/checker payment reaches a real settlement and self-approval is rejected', async ({ page, browser }) => {
@@ -109,6 +105,7 @@ test('maker/checker payment reaches a real settlement and self-approval is rejec
     const approvalRow = approverPage.getByRole('row').filter({ hasText: 'Northstar Supplier' })
     await expect(approvalRow).toBeVisible()
     await approvalRow.getByRole('button', { name: 'Approve' }).click()
+    await approverPage.getByRole('dialog', { name: 'Approve corporate payment' }).getByRole('button', { name: 'Confirm approval' }).click()
     await expect(approvalRow.getByText('Settled', { exact: true })).toBeVisible({ timeout: 20_000 })
     await expect(approvalRow).toContainText('COMPLETED')
     await expect(paymentRow.getByText('Settled', { exact: true })).toBeVisible({ timeout: 20_000 })
@@ -150,6 +147,7 @@ test('Operations resolves an UNKNOWN clearing result and records a verified reco
     await approverPage.getByRole('link', { name: 'Payments', exact: true }).click()
     const approvalRow = approverPage.getByRole('row').filter({ hasText: 'Southern Arc Carrier' })
     await approvalRow.getByRole('button', { name: 'Approve' }).click()
+    await approverPage.getByRole('dialog', { name: 'Approve corporate payment' }).getByRole('button', { name: 'Confirm approval' }).click()
     await expect(approvalRow.getByText('Outcome unknown', { exact: true })).toBeVisible({ timeout: 20_000 })
 
     await operatorPage.getByRole('link', { name: 'Operations', exact: true }).click()
@@ -169,6 +167,7 @@ test('Operations resolves an UNKNOWN clearing result and records a verified reco
     await preparePayment(makerPage, organization.accountId, 'Southern Arc Follow-up', 'SIM-UNKNOWN')
     const followupApproval = approverPage.getByRole('row').filter({ hasText: 'Southern Arc Follow-up' })
     await followupApproval.getByRole('button', { name: 'Approve' }).click()
+    await approverPage.getByRole('dialog', { name: 'Approve corporate payment' }).getByRole('button', { name: 'Confirm approval' }).click()
     await expect(followupApproval.getByText('Outcome unknown', { exact: true })).toBeVisible({ timeout: 20_000 })
     await operatorPage.getByRole('button', { name: 'Run reconciliation' }).click()
     await expect(operatorPage.getByText('CLEARING_CALLBACK_MISSING', { exact: true }).first()).toBeVisible({ timeout: 20_000 })
@@ -181,7 +180,11 @@ test('Operations resolves an UNKNOWN clearing result and records a verified reco
     await screenshot(operatorPage, 'operations-console-desktop.png')
 
     await operatorPage.setViewportSize({ width: 390, height: 844 })
-    await expect(operatorPage.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
+    await operatorPage.getByRole('button', { name: 'Toggle Sidebar' }).click()
+    await expect(operatorPage.getByRole('dialog').getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
+    await operatorPage.keyboard.press('Escape')
+    await expect(operatorPage.getByRole('dialog')).not.toBeVisible()
+    await expect(operatorPage.getByRole('button', { name: 'Toggle Sidebar' })).toBeFocused()
     expect(await operatorPage.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
     await exceptionCard.scrollIntoViewIfNeeded()
     await operatorPage.keyboard.press('Tab')
@@ -288,6 +291,7 @@ test('revoked Operations role cannot inquire during a pending business operation
     const approvalRow = approverPage.getByRole('row').filter({ hasText: 'Westhaven Grower' })
     await approverPage.getByRole('link', { name: 'Payments', exact: true }).click()
     await approvalRow.getByRole('button', { name: 'Approve' }).click()
+    await approverPage.getByRole('dialog', { name: 'Approve corporate payment' }).getByRole('button', { name: 'Confirm approval' }).click()
     await expect(approvalRow.getByText('Outcome unknown', { exact: true })).toBeVisible({ timeout: 20_000 })
 
     await operatorPage.getByRole('link', { name: 'Operations', exact: true }).click()

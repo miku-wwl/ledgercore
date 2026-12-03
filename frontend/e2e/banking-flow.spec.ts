@@ -1,6 +1,4 @@
 import { expect, test } from '@playwright/test'
-import { mkdir } from 'node:fs/promises'
-import { resolve } from 'node:path'
 
 const password = 'LedgerCore-E2E-Password!'
 
@@ -9,7 +7,7 @@ async function register(page: import('@playwright/test').Page, name: string, ema
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByLabel('Your name').fill(name)
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()
 }
 
@@ -26,7 +24,7 @@ async function openAccount(page: import('@playwright/test').Page, name: string) 
 test('registers, transfers, recovers a lost response, pages history, and enforces ownership', async ({ page, browser }) => {
   const aliceEmail = `e2e-${crypto.randomUUID()}@example.test`
   await register(page, 'Alex Ledger', aliceEmail)
-  await expect(page.getByRole('heading', { name: 'Your money, in view.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
   await openAccount(page, 'Everyday account')
   await page.getByRole('button', { name: 'Open account', exact: true }).first().click()
   const secondDialog = page.getByRole('dialog')
@@ -114,7 +112,7 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
   const bobPage = await bobContext.newPage()
   const bobEmail = `e2e-bob-${crypto.randomUUID()}@example.test`
   await register(bobPage, 'Robin Counterparty', bobEmail)
-  await expect(bobPage.getByRole('heading', { name: 'Your money, in view.' })).toBeVisible()
+  await expect(bobPage.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
   await openAccount(bobPage, 'Robin account')
   const bobAccountHref = await bobPage.getByRole('link', { name: /Robin account/ }).getAttribute('href')
   const bobAccountId = bobAccountHref?.split('/').at(-1)
@@ -130,14 +128,15 @@ test('registers, transfers, recovers a lost response, pages history, and enforce
   await page.getByRole('button', { name: 'Sign out' }).click()
   await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
   await page.getByLabel('Email').fill(aliceEmail)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page.getByTestId('total-balance')).toHaveText('NZ$2,000.00')
 
-  await mkdir(resolve(process.cwd(), '../work/evidence'), { recursive: true })
-  await page.screenshot({ path: resolve(process.cwd(), '../work/evidence/p4-dashboard-desktop.png'), fullPage: true })
+  await page.screenshot({ path: test.info().outputPath('banking-dashboard-desktop.png'), fullPage: true })
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
+  await page.getByRole('button', { name: 'Toggle Sidebar' }).click()
+  await expect(page.getByRole('dialog').getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
+  await page.keyboard.press('Escape')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
-  await page.screenshot({ path: resolve(process.cwd(), '../work/evidence/p4-dashboard-mobile.png'), fullPage: false })
+  await page.screenshot({ path: test.info().outputPath('banking-dashboard-mobile.png'), fullPage: false })
 })

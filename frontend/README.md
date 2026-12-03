@@ -1,31 +1,25 @@
-# LedgerCore Web
+# Ledgercore web console
 
-LedgerCore is a responsive NZD banking simulator for learning full-stack engineering and double-entry accounting. It handles simulated money only.
+Use Node.js 22.13+ or 24+ and pnpm 12.23.0.
 
-## Local development
-
-Start the Spring Boot API on port 8080 with the environment variables documented in the repository root README, then run:
-
-```powershell
-npm ci
-npm run dev
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm typecheck
+pnpm lint
+pnpm exec playwright install chromium
+pnpm test
+pnpm build
 ```
 
-Vite serves the browser app on port 5173 and proxies `/api` requests to `http://127.0.0.1:8080`. Authentication uses the API's HttpOnly session cookie and Spring Security CSRF token.
+The repository README describes the local API and disposable PostgreSQL setup.
+The development server proxies to the bank API at `http://127.0.0.1:8080`.
+Set `VITE_API_TARGET` to use a local API on a different port.
 
-## Validation
+With the API running, `pnpm generate:api` refreshes `src/api/schema.d.ts`
+from Springdoc. Set `LEDGERCORE_OPENAPI_URL` to use a different API-docs URL.
+`pnpm test:e2e` covers personal banking, enterprise roles, payroll, clearing,
+reconciliation and accessibility using the bank and simulator.
 
-```powershell
-npm run build
-npm run lint
-npm run test:e2e
-```
-
-Playwright runs Chromium against the real API and isolated PostgreSQL database. The main flow covers registration, accounts, transfers, insufficient funds, recovery after a committed response is dropped, history and journal details, reconciliation, cross-customer access, session logout/login and mobile width.
-
-## Implementation notes
-
-- API requests and responses use generated TypeScript types in `src/api/schema.d.ts`; regenerate them from a running local API with `npm run generate:api`.
-- Currency parsing, comparisons and display inputs use integer cents (`bigint`), not JavaScript floating point.
-- A transfer intent and its idempotency key are stored in the current tab before submission. Unknown results keep that intent for retry after refresh.
-- TanStack Query caches server state; the browser never supplies the customer ID used for authorization.
+This application was bootstrapped from [shadcn-admin at 0b401ca](https://github.com/satnaing/shadcn-admin/tree/0b401cae16ef309cf79a1fe1638f46c4778f06fa).
+See [LICENSE](LICENSE) for the upstream MIT terms and copyright.

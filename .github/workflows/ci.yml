@@ -58,16 +58,21 @@ jobs:
             backend/pom.xml
             clearing-simulator/pom.xml
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
+        with:
+          version: 12.23.0
+
       - name: Set up Node.js 22
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: Install frontend dependencies
         working-directory: frontend
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Create isolated simulator database
         run: |
@@ -81,13 +86,13 @@ jobs:
 
       - name: Check JavaScript dependencies
         working-directory: frontend
-        run: npm audit --registry=https://registry.npmjs.org --audit-level=high
+        run: pnpm audit --registry=https://registry.npmjs.org --audit-level=high
 
       - name: Lint and build frontend
         working-directory: frontend
         run: |
-          npm run lint
-          npm run build
+          pnpm lint
+          pnpm build
 
       - name: Verify backend, integration tests, and architecture rules
         run: ./backend/mvnw --batch-mode --no-transfer-progress -f backend/pom.xml clean verify
@@ -134,18 +139,22 @@ jobs:
       - name: Verify generated OpenAPI TypeScript contract
         working-directory: frontend
         run: |
-          npm run generate:api
+          pnpm generate:api
           git diff --exit-code -- src/api/schema.d.ts
 
       - name: Install Chromium for Playwright
         working-directory: frontend
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: pnpm test
 
       - name: Run full-stack browser acceptance
         working-directory: frontend
         env:
           CI: "true"
-        run: npm run test:e2e
+        run: pnpm test:e2e
 
   dependency-scan:
     if: github.ref == 'refs/heads/main'

@@ -7,9 +7,9 @@ async function register(page: import('@playwright/test').Page, name: string, ema
   await page.getByRole('button', { name: 'Create an account' }).click()
   await page.getByLabel('Your name').fill(name)
   await page.getByLabel('Email').fill(email)
-  await page.getByLabel('Password').fill(password)
+  await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Create account', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Your money, in view.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Banking overview' })).toBeVisible()
 }
 
 async function openAccount(page: import('@playwright/test').Page, name: string) {
