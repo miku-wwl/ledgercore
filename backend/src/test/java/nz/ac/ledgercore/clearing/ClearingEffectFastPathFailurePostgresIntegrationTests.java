@@ -26,6 +26,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 
 /**
  * Round 4 R4-01, real database fault: the after-commit settlement waits on a reserve row lock held by another session,
@@ -36,6 +38,16 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ClearingEffectFastPathFailurePostgresIntegrationTests {
+
+    private static final String SCHEMA = "clearing_fast_path_" + UUID.randomUUID().toString().replace("-", "");
+
+    @DynamicPropertySource
+    static void isolateReserveAndOutbox(DynamicPropertyRegistry registry) {
+        // The fault test dispatches the outbox itself and measures the shared reserve. Give it
+        // its own migrated schema so pending events from other test classes cannot move that reserve.
+        registry.add("spring.flyway.default-schema", () -> SCHEMA);
+        registry.add("spring.datasource.hikari.schema", () -> SCHEMA);
+    }
 
     @LocalServerPort
     int port;
@@ -108,6 +120,8 @@ class ClearingEffectFastPathFailurePostgresIntegrationTests {
             }
         }
 
+        assertThat(jdbc.queryForObject("SELECT status FROM outbox_events WHERE event_key = ?", String.class, eventKey))
+                .isEqualTo("DELIVERED");
         assertThat(fixture.journals(payment, "settlement")).isEqualTo(1);
         assertThat(fixture.paymentStatus(payment)).isEqualTo("COMPLETED/SETTLED");
         assertThat(fixture.ledgerMinor(RESERVE)).isEqualTo(reserveBefore - 456);
@@ -119,7 +133,8 @@ class ClearingEffectFastPathFailurePostgresIntegrationTests {
         while (Instant.now().isBefore(deadline)) {
             Integer victim = jdbc.query("""
                     SELECT pid FROM pg_stat_activity
-                    WHERE datname = current_database() AND pid <> ? AND wait_event_type = 'Lock'
+                    WHERE datname = current_database() AND wait_event_type = 'Lock'
+                      AND ? = ANY(pg_blocking_pids(pid))
                       AND query LIKE 'SELECT id FROM ledger_accounts WHERE id = %FOR UPDATE%'
                     LIMIT 1
                     """, rs -> rs.next() ? rs.getInt(1) : null, holderPid);
