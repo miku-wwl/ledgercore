@@ -1,5 +1,7 @@
 const MAX_LONG = 9_223_372_036_854_775_807n
-const wholeFormatter = new Intl.NumberFormat('en-NZ', { maximumFractionDigits: 0 })
+const wholeFormatter = new Intl.NumberFormat('en-NZ', {
+  maximumFractionDigits: 0,
+})
 
 export function parseNzdToMinorUnits(value: string): bigint | null {
   const match = /^(0|[1-9]\d*)\.(\d{2})$/.exec(value.trim())
@@ -15,7 +17,10 @@ export function formatNzd(value?: string): string {
   return `NZ$${wholeFormatter.format(BigInt(whole))}.${fraction}`
 }
 
-export function formatTransactionAmount(value: string, direction: string): string {
+export function formatTransactionAmount(
+  value: string,
+  direction: string
+): string {
   return `${direction === 'INCOMING' ? '+' : '−'}${formatNzd(value)}`
 }
 

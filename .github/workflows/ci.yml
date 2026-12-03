@@ -2,19 +2,19 @@ name: LedgerCore CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'release-candidate/**']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ledgercore-main-ci-${{ github.ref }}
+  group: ledgercore-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-candidate/')
     name: Build, security, and full-stack acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -45,7 +45,7 @@ jobs:
       CLEARING_SIMULATOR_TEST_DB_PASSWORD: ledgercore_ci_password
 
     steps:
-      - name: Check out main
+      - name: Check out the tested commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Java 21
@@ -92,6 +92,7 @@ jobs:
         working-directory: frontend
         run: |
           pnpm lint
+          pnpm format:check
           pnpm build
 
       - name: Verify backend, integration tests, and architecture rules
@@ -140,7 +141,7 @@ jobs:
         working-directory: frontend
         run: |
           pnpm generate:api
-          git diff --exit-code -- src/api/schema.d.ts
+          git diff --exit-code -- src/api/schema.d.ts src/routeTree.gen.ts
 
       - name: Install Chromium for Playwright
         working-directory: frontend
@@ -157,7 +158,7 @@ jobs:
         run: pnpm test:e2e
 
   dependency-scan:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release-candidate/')
     name: Scan Maven dependency vulnerabilities
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@32d3cd482bdadfb38b186c0ad1b031902d55d932
     with:

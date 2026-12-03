@@ -15,7 +15,6 @@ import {
   ClipboardList,
   Clock3,
   RefreshCw,
-  Search,
   ShieldAlert,
   Wifi,
 } from 'lucide-react'
@@ -33,9 +32,7 @@ import {
   retryOrganizationOutboxEvent,
   runOrganizationReconciliation,
   searchOrganizationOperations,
-  type AuditEvent,
   type CorporatePayment,
-  type OperationSearchResult,
   type ReconciliationException,
   type ReconciliationRun,
 } from '@/api/client'
@@ -52,15 +49,13 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { formatNzd } from '@/lib/money'
-
-type TimelineItem = {
-  id: string
-  occurredAt: string
-  kind: string
-  title: string
-  state: string
-  correlationId?: string
-}
+import { OperationsActivity } from './operations-activity'
+import { OperationsSearch } from './operations-search'
+import {
+  CorrelationButton,
+  formatMinor,
+  statusTone,
+} from './operations-display'
 
 function errorText(error: unknown): string {
   if (error instanceof ApiError && error.status === 403)
@@ -83,16 +78,6 @@ function categoryResource(
   } catch {
     return undefined
   }
-}
-
-function statusTone(status?: string): string {
-  if (status === 'DEAD' || status === 'UNKNOWN' || status === 'OPEN')
-    return 'border-amber-400/50 bg-amber-500/10 text-amber-900 dark:text-amber-200'
-  if (status === 'DELIVERED' || status === 'RESOLVED' || status === 'SETTLED')
-    return 'border-emerald-500/40 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200'
-  if (status === 'ASSIGNED' || status === 'PROCESSING')
-    return 'border-border bg-muted text-foreground'
-  return 'border-border bg-muted text-foreground'
 }
 
 export function OperationsPage({ customerId }: { customerId: string }) {
@@ -218,35 +203,6 @@ export function OperationsPage({ customerId }: { customerId: string }) {
   )
   const metrics = metricsQuery.data
 
-  const timeline: TimelineItem[] = [
-    ...outbox.map((event) => ({
-      id: event.id ?? `${event.eventType}-${event.createdAt}`,
-      occurredAt: event.createdAt ?? '',
-      kind: 'Outbox event',
-      title: event.eventType ?? 'Event',
-      state: event.status ?? 'UNKNOWN',
-      correlationId: event.correlationId,
-    })),
-    ...audit.map((event: AuditEvent) => ({
-      id: event.id,
-      occurredAt: event.occurredAt,
-      kind: 'Audit',
-      title: event.action,
-      state: event.resourceType,
-      correlationId: event.correlationId,
-    })),
-    ...exceptions.map((exception) => ({
-      id: exception.id ?? `${exception.category}-${exception.detectedAt}`,
-      occurredAt: exception.detectedAt ?? '',
-      kind: 'Reconciliation',
-      title: exception.category ?? 'Exception',
-      state: exception.status ?? 'OPEN',
-    })),
-  ]
-    .filter((item) => item.occurredAt)
-    .sort((left, right) => right.occurredAt.localeCompare(left.occurredAt))
-    .slice(0, 30)
-
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (queryText.trim().length >= 3 && organizationId) searchMutation.mutate()
@@ -276,7 +232,6 @@ export function OperationsPage({ customerId }: { customerId: string }) {
     assignMutation.error ??
     resolveMutation.error ??
     searchMutation.error
-  const searchResults: OperationSearchResult[] = searchMutation.data ?? []
 
   return (
     <div className='grid min-w-0 grid-cols-1 gap-5'>
@@ -453,104 +408,13 @@ export function OperationsPage({ customerId }: { customerId: string }) {
             />
           </section>
 
-          <Card className='min-w-0'>
-            <CardHeader>
-              <CardDescription>
-                Exact payment and correlation ID lookup
-              </CardDescription>
-              <CardTitle>Search financial operations</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form
-                className='flex flex-col gap-2 sm:flex-row'
-                onSubmit={submitSearch}
-              >
-                <Label htmlFor='operations-search' className='sr-only'>
-                  Payment, operation, event or correlation ID
-                </Label>
-                <Input
-                  id='operations-search'
-                  value={queryText}
-                  onChange={(event) => setQueryText(event.target.value)}
-                  placeholder='Payment, operation, event or correlation ID'
-                  minLength={3}
-                  maxLength={80}
-                />
-                <Button
-                  type='submit'
-                  disabled={
-                    queryText.trim().length < 3 || searchMutation.isPending
-                  }
-                >
-                  <Search size={15} />
-                  {searchMutation.isPending ? 'Searching…' : 'Search'}
-                </Button>
-              </form>
-              {searchMutation.isSuccess && (
-                <div className='mt-4 min-w-0 overflow-x-auto'>
-                  <p className='mb-2 text-sm text-muted-foreground'>
-                    {searchResults.length} matching records in this organization
-                  </p>
-                  {searchResults.length === 0 ? (
-                    <p className='text-sm text-muted-foreground'>
-                      No matching payment, event, audit entry or correlation ID.
-                    </p>
-                  ) : (
-                    <Table className='w-full min-w-[650px] text-left text-sm'>
-                      <TableHeader>
-                        <TableRow className='border-b text-xs text-muted-foreground'>
-                          <TableHead className='px-2 py-2'>Record</TableHead>
-                          <TableHead className='px-2 py-2'>State</TableHead>
-                          <TableHead className='px-2 py-2'>
-                            Description
-                          </TableHead>
-                          <TableHead className='px-2 py-2'>
-                            Correlation ID
-                          </TableHead>
-                          <TableHead className='px-2 py-2'>Time</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {searchResults.map((result) => (
-                          <TableRow
-                            className='border-b'
-                            key={`${result.resultType}-${result.resultId}`}
-                          >
-                            <TableCell className='px-2 py-3'>
-                              <Badge variant='outline'>
-                                {result.resultType.replaceAll('_', ' ')}
-                              </Badge>
-                              <code className='mt-1 block max-w-48 truncate text-xs text-muted-foreground'>
-                                {result.resultId}
-                              </code>
-                            </TableCell>
-                            <TableCell className='px-2 py-3'>
-                              {result.externalStatus
-                                ? `${result.status} · ${result.externalStatus}`
-                                : (result.status ?? '—')}
-                            </TableCell>
-                            <TableCell className='px-2 py-3'>
-                              {formatMinor(result.amountMinor) ??
-                                result.description}
-                            </TableCell>
-                            <TableCell className='px-2 py-3'>
-                              <code className='block max-w-48 truncate text-xs'>
-                                {result.correlationId ?? '—'}
-                              </code>
-                            </TableCell>
-                            <TableCell className='px-2 py-3 text-xs text-muted-foreground'>
-                              {new Date(result.occurredAt).toLocaleString()}
-                            </TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  )}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
+          <OperationsSearch
+            queryText={queryText}
+            setQueryText={setQueryText}
+            onSubmit={submitSearch}
+            isPending={searchMutation.isPending}
+            results={searchMutation.isSuccess ? searchMutation.data : undefined}
+          />
           <Card className='min-w-0'>
             <CardHeader className='flex flex-row flex-wrap items-end justify-between gap-3'>
               <div>
@@ -916,101 +780,13 @@ export function OperationsPage({ customerId }: { customerId: string }) {
             </Card>
           </div>
 
-          <div className='grid grid-cols-1 gap-4 xl:grid-cols-2'>
-            <Card className='min-w-0'>
-              <CardHeader>
-                <CardDescription>
-                  Durable operation, audit and exception records
-                </CardDescription>
-                <CardTitle>Incident timeline</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {timeline.length === 0 ? (
-                  <p className='text-sm text-muted-foreground'>
-                    No incidents or organization events are recorded yet.
-                  </p>
-                ) : (
-                  <ol className='grid grid-cols-1 gap-0'>
-                    {timeline.map((item) => (
-                      <li
-                        key={`${item.kind}-${item.id}`}
-                        className='grid grid-cols-[18px_1fr] gap-3 border-l pl-3 last:border-l-0'
-                      >
-                        <span className='mt-1 -ml-[21px] h-3 w-3 rounded-full border-2 border-emerald-700 bg-card' />
-                        <div className='min-w-0 border-b pb-3'>
-                          <div className='flex flex-wrap items-center gap-2'>
-                            <Badge variant='outline'>{item.kind}</Badge>
-                            <Badge
-                              variant='outline'
-                              className={statusTone(item.state)}
-                            >
-                              {item.state}
-                            </Badge>
-                            <time className='text-xs text-muted-foreground'>
-                              {new Date(item.occurredAt).toLocaleString()}
-                            </time>
-                          </div>
-                          <p className='mt-1 truncate text-sm font-medium'>
-                            {item.title}
-                          </p>
-                          {item.correlationId && (
-                            <CorrelationButton
-                              value={item.correlationId}
-                              onSelect={(value) => setQueryText(value)}
-                            />
-                          )}
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </CardContent>
-            </Card>
-            <Card className='min-w-0'>
-              <CardHeader>
-                <CardDescription>
-                  Recent organization audit entries
-                </CardDescription>
-                <CardTitle>Audit history</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {auditQuery.isLoading ? (
-                  <p role='status' className='text-sm text-muted-foreground'>
-                    Loading audit history…
-                  </p>
-                ) : audit.length === 0 ? (
-                  <p className='text-sm text-muted-foreground'>
-                    No audit actions have been recorded.
-                  </p>
-                ) : (
-                  <div className='grid grid-cols-1 gap-3'>
-                    {audit.slice(0, 20).map((event) => (
-                      <div
-                        key={event.id}
-                        className='border-b pb-3 last:border-b-0'
-                      >
-                        <div className='flex flex-wrap items-center justify-between gap-2'>
-                          <strong className='text-sm'>{event.action}</strong>
-                          <time className='text-xs text-muted-foreground'>
-                            {new Date(event.occurredAt).toLocaleString()}
-                          </time>
-                        </div>
-                        <p className='mt-1 text-xs text-muted-foreground'>
-                          {event.resourceType} ·{' '}
-                          {event.resourceId ?? 'resource not specified'} · actor{' '}
-                          {event.actorCustomerId ?? 'system'}
-                        </p>
-                        <CorrelationButton
-                          value={event.correlationId}
-                          onSelect={(value) => setQueryText(value)}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
+          <OperationsActivity
+            audit={audit}
+            outbox={outbox}
+            exceptions={exceptions}
+            auditLoading={auditQuery.isLoading}
+            onSelectCorrelation={setQueryText}
+          />
           <p className='text-xs text-muted-foreground'>
             The console never forces a payment to succeed. Clearing inquiries
             read the simulator’s saved state; event retries are offered only for
@@ -1021,16 +797,6 @@ export function OperationsPage({ customerId }: { customerId: string }) {
       )}
     </div>
   )
-}
-
-function formatMinor(minor?: number): string | undefined {
-  if (minor === undefined || !Number.isSafeInteger(minor)) return undefined
-  const units = BigInt(minor)
-  const absolute = units < 0n ? -units : units
-  const formatted = formatNzd(
-    `${absolute / 100n}.${String(absolute % 100n).padStart(2, '0')}`
-  )
-  return units < 0n ? '−' + formatted : formatted
 }
 
 function MetricCard({
@@ -1064,29 +830,5 @@ function MetricCard({
         <p className='mt-1 text-xs text-muted-foreground'>{note}</p>
       </CardContent>
     </Card>
-  )
-}
-
-function CorrelationButton({
-  value,
-  onSelect,
-}: {
-  value?: string
-  onSelect: (value: string) => void
-}) {
-  if (!value)
-    return (
-      <span className='text-xs text-muted-foreground'>No correlation ID</span>
-    )
-  return (
-    <button
-      type='button'
-      className='mt-1 inline-flex max-w-full items-center gap-1 text-left text-xs text-foreground underline underline-offset-2'
-      onClick={() => onSelect(value)}
-      title='Use this ID in operation search'
-    >
-      <code className='max-w-48 truncate'>{value}</code>
-      <ArrowRight size={12} />
-    </button>
   )
 }

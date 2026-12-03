@@ -182,7 +182,9 @@ function Sidebar({
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
           onCloseAutoFocus={(event) => {
-            const trigger = document.querySelector<HTMLButtonElement>('button[data-sidebar="trigger"]')
+            const trigger = document.querySelector<HTMLButtonElement>(
+              'button[data-sidebar="trigger"]'
+            )
             if (trigger) {
               event.preventDefault()
               trigger.focus({ preventScroll: true })

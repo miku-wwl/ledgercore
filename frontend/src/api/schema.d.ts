@@ -4,2297 +4,2335 @@
  */
 
 export interface paths {
-    "/api/transfers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["transfer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}/submit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["submitPayrollBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["rejectPayrollBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}/items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listPayrollBatchItems"];
-        put?: never;
-        post: operations["addPayrollBatchItems"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}/execute": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["executePayrollBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["approvePayrollBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/{paymentId}/submit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["submit"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/{paymentId}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/{paymentId}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["approve"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizations"];
-        put?: never;
-        post: operations["createOrganization"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/payroll/batches": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationPayrollBatches"];
-        put?: never;
-        post: operations["createPayrollBatch"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list"];
-        put?: never;
-        post: operations["create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/reconciliation/runs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["runOrganizationFinancialReconciliation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/reconciliation/exceptions/{exceptionId}/resolve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["resolveOrganizationReconciliationException"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/reconciliation/exceptions/{exceptionId}/assign": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["assignOrganizationReconciliationException"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/outbox/{eventId}/retry": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["retryOrganizationDeadLetterEvent"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/members": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationMembers"];
-        put?: never;
-        post: operations["addOrganizationMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/members/{memberCustomerId}/suspend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["suspendOrganizationMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/members/{memberCustomerId}/roles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["grantOrganizationMemberRole"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/members/{memberCustomerId}/reactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["reactivateOrganizationMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/accounts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationAccounts"];
-        put?: never;
-        post: operations["openOrganizationAccount"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/operations/clearing/{operationId}/inquiry": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["inquire"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/clearing/callbacks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Accept an authenticated clearing callback */
-        post: operations["callback"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["register"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["logout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["login"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/accounts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_1"];
-        put?: never;
-        post: operations["create_1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payroll/batches/{batchId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getPayrollBatch"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["recent"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/{paymentId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/search": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["searchOrganizationOperations"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/reconciliation/exceptions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationReconciliationExceptions"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/outbox": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationOutboxEvents"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/metrics": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getOrganizationOperationsMetrics"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/operations/audit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listOrganizationOperationsAuditHistory"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["me"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/csrf": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["csrf"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/accounts/{accountId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["get_1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/accounts/{accountId}/transactions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_2"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/accounts/{accountId}/transactions/{transferId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/accounts/{accountId}/reconciliation": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["reconcile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{organizationId}/members/{memberCustomerId}/roles/{role}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["revokeOrganizationMemberRole"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+  '/api/transfers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['transfer']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}/submit': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['submitPayrollBatch']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}/reject': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['rejectPayrollBatch']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}/items': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listPayrollBatchItems']
+    put?: never
+    post: operations['addPayrollBatchItems']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}/execute': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['executePayrollBatch']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}/approve': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['approvePayrollBatch']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payments/{paymentId}/submit': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['submit']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payments/{paymentId}/reject': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['reject']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payments/{paymentId}/approve': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['approve']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizations']
+    put?: never
+    post: operations['createOrganization']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/payroll/batches': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationPayrollBatches']
+    put?: never
+    post: operations['createPayrollBatch']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/payments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['list']
+    put?: never
+    post: operations['create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/reconciliation/runs': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['runOrganizationFinancialReconciliation']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/reconciliation/exceptions/{exceptionId}/resolve': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['resolveOrganizationReconciliationException']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/reconciliation/exceptions/{exceptionId}/assign': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['assignOrganizationReconciliationException']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/outbox/{eventId}/retry': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['retryOrganizationDeadLetterEvent']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/members': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationMembers']
+    put?: never
+    post: operations['addOrganizationMember']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/members/{memberCustomerId}/suspend': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['suspendOrganizationMember']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/members/{memberCustomerId}/roles': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['grantOrganizationMemberRole']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/members/{memberCustomerId}/reactivate': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['reactivateOrganizationMember']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/accounts': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationAccounts']
+    put?: never
+    post: operations['openOrganizationAccount']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/operations/clearing/{operationId}/inquiry': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['inquire']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/clearing/callbacks': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Accept an authenticated clearing callback */
+    post: operations['callback']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/auth/register': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['register']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/auth/logout': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['logout']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/auth/login': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['login']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/accounts': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['list_1']
+    put?: never
+    post: operations['create_1']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payroll/batches/{batchId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['getPayrollBatch']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['recent']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/payments/{paymentId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/search': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['searchOrganizationOperations']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/reconciliation/exceptions': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationReconciliationExceptions']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/outbox': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationOutboxEvents']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/metrics': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['getOrganizationOperationsMetrics']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/operations/audit': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['listOrganizationOperationsAuditHistory']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/auth/me': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['me']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/auth/csrf': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['csrf']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/accounts/{accountId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['get_1']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/accounts/{accountId}/transactions': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['list_2']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/accounts/{accountId}/transactions/{transferId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['detail']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/accounts/{accountId}/reconciliation': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['reconcile']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/organizations/{organizationId}/members/{memberCustomerId}/roles/{role}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    delete: operations['revokeOrganizationMemberRole']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
-export type webhooks = Record<string, never>;
+export type webhooks = Record<string, never>
 export interface components {
-    schemas: {
-        TransferRequest: {
-            /** Format: uuid */
-            sourceAccountId: string;
-            /** Format: uuid */
-            targetAccountId: string;
-            amount: string;
-        };
-        TransferReceipt: {
-            /** Format: uuid */
-            transferId?: string;
-            /** Format: uuid */
-            sourceAccountId?: string;
-            /** Format: uuid */
-            targetAccountId?: string;
-            status?: string;
-            amount?: string;
-            currency?: string;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        BatchView: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            organizationId?: string;
-            name?: string;
-            /** Format: uuid */
-            payerAccountId?: string;
-            status?: string;
-            /** Format: int32 */
-            itemCount?: number;
-            totalAmount?: string;
-            /** Format: int32 */
-            pendingCount?: number;
-            /** Format: int32 */
-            succeededCount?: number;
-            /** Format: int32 */
-            failedCount?: number;
-            succeededAmount?: string;
-            /** Format: uuid */
-            createdByCustomerId?: string;
-            /** Format: uuid */
-            submittedByCustomerId?: string;
-            /** Format: uuid */
-            approvedByCustomerId?: string;
-            /** Format: uuid */
-            rejectedByCustomerId?: string;
-            rejectionReason?: string;
-            contentDigest?: string;
-            approvedContentDigest?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            submittedAt?: string;
-            /** Format: date-time */
-            approvedAt?: string;
-            /** Format: date-time */
-            rejectedAt?: string;
-            /** Format: date-time */
-            startedAt?: string;
-            /** Format: date-time */
-            completedAt?: string;
-        };
-        RejectBatchRequest: {
-            reason: string;
-        };
-        AddItemsRequest: {
-            items: components["schemas"]["PayrollItemRequest"][];
-        };
-        PayrollItemRequest: {
-            employeeReference: string;
-            employeeName: string;
-            /** Format: uuid */
-            payeeAccountId: string;
-            amount: string;
-        };
-        PaymentView: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            operationId?: string;
-            /** Format: uuid */
-            organizationId?: string;
-            /** Format: uuid */
-            sourceAccountId?: string;
-            /** Format: uuid */
-            createdByCustomerId?: string;
-            /** Format: uuid */
-            submittedByCustomerId?: string;
-            /** Format: uuid */
-            approvedByCustomerId?: string;
-            /** Format: uuid */
-            rejectedByCustomerId?: string;
-            beneficiaryName?: string;
-            beneficiaryAccountReference?: string;
-            beneficiaryRoutingCode?: string;
-            amount?: string;
-            currency?: string;
-            /** Format: int32 */
-            version?: number;
-            intentDigest?: string;
-            approvedDigest?: string;
-            status?: string;
-            externalStatus?: string;
-            /** Format: uuid */
-            bookingJournalEntryId?: string;
-            /** Format: uuid */
-            settlementJournalEntryId?: string;
-            /** Format: uuid */
-            reversalJournalEntryId?: string;
-            rejectionReason?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            submittedAt?: string;
-            /** Format: date-time */
-            approvedAt?: string;
-            /** Format: date-time */
-            completedAt?: string;
-        };
-        RejectPaymentRequest: {
-            reason: string;
-        };
-        CreateOrganizationRequest: {
-            displayName: string;
-        };
-        OrganizationView: {
-            /** Format: uuid */
-            id?: string;
-            displayName?: string;
-            roles?: ("ORG_ADMIN" | "PAYROLL_MAKER" | "PAYROLL_APPROVER" | "PAYMENT_MAKER" | "PAYMENT_APPROVER" | "FINANCE_VIEWER" | "OPERATIONS")[];
-        };
-        CreateBatchRequest: {
-            name: string;
-            /** Format: uuid */
-            payerAccountId: string;
-        };
-        CreatePaymentRequest: {
-            /** Format: uuid */
-            sourceAccountId: string;
-            beneficiaryName: string;
-            beneficiaryAccountReference: string;
-            beneficiaryRoutingCode: string;
-            amount: string;
-        };
-        ReconciliationFinding: {
-            category?: string;
-            severity?: string;
-            resourceType?: string;
-            /** Format: uuid */
-            resourceId?: string;
-            /** Format: uuid */
-            operationId?: string;
-            expectedFacts?: {
-                [key: string]: unknown;
-            };
-            observedFacts?: {
-                [key: string]: unknown;
-            };
-            /** Format: uuid */
-            exceptionId?: string;
-        };
-        ReconciliationRunResult: {
-            /** Format: uuid */
-            runId?: string;
-            /** Format: uuid */
-            organizationId?: string;
-            /** Format: date-time */
-            completedAt?: string;
-            checkedDomains?: string[];
-            skippedDomains?: string[];
-            /** Format: int32 */
-            findingCount?: number;
-            findingCounts?: {
-                [key: string]: number;
-            };
-            findings?: components["schemas"]["ReconciliationFinding"][];
-        };
-        ResolveExceptionRequest: {
-            resolution: string;
-            /** Format: uuid */
-            correctionJournalEntryId?: string;
-        };
-        ReconciliationExceptionView: {
-            /** Format: uuid */
-            id?: string;
-            category?: string;
-            severity?: string;
-            /** Format: uuid */
-            operationId?: string;
-            /** Format: uuid */
-            organizationId?: string;
-            expectedFactsJson?: string;
-            observedFactsJson?: string;
-            status?: string;
-            /** Format: uuid */
-            assignedToCustomerId?: string;
-            /** Format: uuid */
-            resolvedByCustomerId?: string;
-            resolution?: string;
-            /** Format: uuid */
-            correctionJournalEntryId?: string;
-            /** Format: date-time */
-            detectedAt?: string;
-            /** Format: date-time */
-            resolvedAt?: string;
-        };
-        AssignExceptionRequest: {
-            /** Format: uuid */
-            assignedToCustomerId: string;
-        };
-        RetryResult: {
-            /** Format: uuid */
-            eventId?: string;
-            status?: string;
-            /** Format: int32 */
-            previousAttemptCount?: number;
-        };
-        AddMemberRequest: {
-            /** Format: email */
-            email: string;
-            roles: ("ORG_ADMIN" | "PAYROLL_MAKER" | "PAYROLL_APPROVER" | "PAYMENT_MAKER" | "PAYMENT_APPROVER" | "FINANCE_VIEWER" | "OPERATIONS")[];
-        };
-        MemberView: {
-            /** Format: uuid */
-            customerId?: string;
-            displayName?: string;
-            email?: string;
-            roles?: ("ORG_ADMIN" | "PAYROLL_MAKER" | "PAYROLL_APPROVER" | "PAYMENT_MAKER" | "PAYMENT_APPROVER" | "FINANCE_VIEWER" | "OPERATIONS")[];
-        };
-        GrantRoleRequest: {
-            /** @enum {string} */
-            role: "ORG_ADMIN" | "PAYROLL_MAKER" | "PAYROLL_APPROVER" | "PAYMENT_MAKER" | "PAYMENT_APPROVER" | "FINANCE_VIEWER" | "OPERATIONS";
-        };
-        CreateAccountRequest: {
-            displayName: string;
-        };
-        AccountView: {
-            /** Format: uuid */
-            id?: string;
-            displayName?: string;
-            status?: string;
-            currency?: string;
-            balance?: string;
-            /** Format: date-time */
-            createdAt?: string;
-        };
-        OperationResponse: {
-            /** Format: uuid */
-            operationId?: string;
-            /** Format: uuid */
-            paymentId?: string;
-            intentDigest?: string;
-            externalStatus?: string;
-            simulatorReference?: string;
-            /** Format: int64 */
-            sequenceNo?: number;
-        };
-        Callback: {
-            /** Format: uuid */
-            callbackId?: string;
-            /** Format: uuid */
-            operationId?: string;
-            /** Format: uuid */
-            paymentId?: string;
-            intentDigest?: string;
-            /** Format: int64 */
-            sequenceNo?: number;
-            externalStatus?: string;
-            simulatorReference?: string;
-            /** Format: date-time */
-            occurredAt?: string;
-        };
-        CallbackAck: {
-            /** Format: uuid */
-            callbackId?: string;
-            result?: string;
-        };
-        RegisterRequest: {
-            /** Format: email */
-            email: string;
-            password: string;
-            displayName: string;
-        };
-        CustomerProfile: {
-            /** Format: uuid */
-            id?: string;
-            email?: string;
-            displayName?: string;
-        };
-        LoginRequest: {
-            /** Format: email */
-            email: string;
-            password: string;
-        };
-        ItemView: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: int32 */
-            sequenceNumber?: number;
-            employeeReference?: string;
-            employeeName?: string;
-            /** Format: uuid */
-            payeeAccountId?: string;
-            amount?: string;
-            status?: string;
-            /** Format: int32 */
-            attemptCount?: number;
-            /** Format: uuid */
-            transferId?: string;
-            errorCode?: string;
-            errorMessage?: string;
-            /** Format: date-time */
-            completedAt?: string;
-        };
-        PaymentPage: {
-            items?: components["schemas"]["PaymentView"][];
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            /** Format: int32 */
-            total?: number;
-        };
-        OperationSearchResult: {
-            resultType?: string;
-            resultId?: string;
-            status?: string;
-            externalStatus?: string;
-            /** Format: int64 */
-            amountMinor?: number;
-            description?: string;
-            correlationId?: string;
-            /** Format: date-time */
-            occurredAt?: string;
-        };
-        OutboxStatusView: {
-            /** Format: uuid */
-            id?: string;
-            eventKey?: string;
-            eventType?: string;
-            aggregateType?: string;
-            /** Format: uuid */
-            aggregateId?: string;
-            /** Format: uuid */
-            actorCustomerId?: string;
-            /** Format: uuid */
-            organizationId?: string;
-            status?: string;
-            /** Format: int32 */
-            attemptCount?: number;
-            lastError?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            deliveredAt?: string;
-            correlationId?: string;
-        };
-        OperationsMetrics: {
-            /** Format: int64 */
-            pendingClearing?: number;
-            /** Format: int64 */
-            unknownClearing?: number;
-            /** Format: int64 */
-            pendingEvents?: number;
-            /** Format: int64 */
-            failedEvents?: number;
-            /** Format: int64 */
-            openExceptions?: number;
-            /** Format: date-time */
-            oldestPendingEventAt?: string;
-            /** Format: int64 */
-            pendingFinancialEffects?: number;
-            /** Format: date-time */
-            oldestPendingEffectAt?: string;
-            /** Format: int64 */
-            unresolvedPayableMinor?: number;
-            /** Format: int64 */
-            reserveBlockedSettlements?: number;
-            /** Format: int64 */
-            retryingEvents?: number;
-        };
-        AuditEventView: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            actorCustomerId?: string;
-            action?: string;
-            resourceType?: string;
-            /** Format: uuid */
-            resourceId?: string;
-            correlationId?: string;
-            /** Format: date-time */
-            occurredAt?: string;
-        };
-        CsrfResponse: {
-            token?: string;
-        };
-        TransactionPage: {
-            items?: components["schemas"]["TransactionView"][];
-            nextCursor?: string;
-        };
-        TransactionView: {
-            /** Format: uuid */
-            id?: string;
-            direction?: string;
-            amount?: string;
-            currency?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            status?: string;
-            counterparty?: string;
-        };
-        PostingView: {
-            account?: string;
-            side?: string;
-            amount?: string;
-            currency?: string;
-        };
-        TransactionDetail: {
-            /** Format: uuid */
-            id?: string;
-            direction?: string;
-            amount?: string;
-            currency?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            status?: string;
-            postings?: components["schemas"]["PostingView"][];
-            accountingExplanation?: string;
-        };
-        ReconciliationResult: {
-            /** Format: uuid */
-            accountId?: string;
-            authoritativeLedgerBalance?: string;
-            projectedBalance?: string;
-            matches?: boolean;
-        };
-    };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+  schemas: {
+    TransferRequest: {
+      /** Format: uuid */
+      sourceAccountId: string
+      /** Format: uuid */
+      targetAccountId: string
+      amount: string
+    }
+    TransferReceipt: {
+      /** Format: uuid */
+      transferId?: string
+      /** Format: uuid */
+      sourceAccountId?: string
+      /** Format: uuid */
+      targetAccountId?: string
+      status?: string
+      amount?: string
+      currency?: string
+      /** Format: date-time */
+      createdAt?: string
+    }
+    BatchView: {
+      /** Format: uuid */
+      id?: string
+      /** Format: uuid */
+      organizationId?: string
+      name?: string
+      /** Format: uuid */
+      payerAccountId?: string
+      status?: string
+      /** Format: int32 */
+      itemCount?: number
+      totalAmount?: string
+      /** Format: int32 */
+      pendingCount?: number
+      /** Format: int32 */
+      succeededCount?: number
+      /** Format: int32 */
+      failedCount?: number
+      succeededAmount?: string
+      /** Format: uuid */
+      createdByCustomerId?: string
+      /** Format: uuid */
+      submittedByCustomerId?: string
+      /** Format: uuid */
+      approvedByCustomerId?: string
+      /** Format: uuid */
+      rejectedByCustomerId?: string
+      rejectionReason?: string
+      contentDigest?: string
+      approvedContentDigest?: string
+      /** Format: date-time */
+      createdAt?: string
+      /** Format: date-time */
+      submittedAt?: string
+      /** Format: date-time */
+      approvedAt?: string
+      /** Format: date-time */
+      rejectedAt?: string
+      /** Format: date-time */
+      startedAt?: string
+      /** Format: date-time */
+      completedAt?: string
+    }
+    RejectBatchRequest: {
+      reason: string
+    }
+    AddItemsRequest: {
+      items: components['schemas']['PayrollItemRequest'][]
+    }
+    PayrollItemRequest: {
+      employeeReference: string
+      employeeName: string
+      /** Format: uuid */
+      payeeAccountId: string
+      amount: string
+    }
+    PaymentView: {
+      /** Format: uuid */
+      id?: string
+      /** Format: uuid */
+      operationId?: string
+      /** Format: uuid */
+      organizationId?: string
+      /** Format: uuid */
+      sourceAccountId?: string
+      /** Format: uuid */
+      createdByCustomerId?: string
+      /** Format: uuid */
+      submittedByCustomerId?: string
+      /** Format: uuid */
+      approvedByCustomerId?: string
+      /** Format: uuid */
+      rejectedByCustomerId?: string
+      beneficiaryName?: string
+      beneficiaryAccountReference?: string
+      beneficiaryRoutingCode?: string
+      amount?: string
+      currency?: string
+      /** Format: int32 */
+      version?: number
+      intentDigest?: string
+      approvedDigest?: string
+      status?: string
+      externalStatus?: string
+      /** Format: uuid */
+      bookingJournalEntryId?: string
+      /** Format: uuid */
+      settlementJournalEntryId?: string
+      /** Format: uuid */
+      reversalJournalEntryId?: string
+      rejectionReason?: string
+      /** Format: date-time */
+      createdAt?: string
+      /** Format: date-time */
+      submittedAt?: string
+      /** Format: date-time */
+      approvedAt?: string
+      /** Format: date-time */
+      completedAt?: string
+    }
+    RejectPaymentRequest: {
+      reason: string
+    }
+    CreateOrganizationRequest: {
+      displayName: string
+    }
+    OrganizationView: {
+      /** Format: uuid */
+      id?: string
+      displayName?: string
+      roles?: (
+        | 'ORG_ADMIN'
+        | 'PAYROLL_MAKER'
+        | 'PAYROLL_APPROVER'
+        | 'PAYMENT_MAKER'
+        | 'PAYMENT_APPROVER'
+        | 'FINANCE_VIEWER'
+        | 'OPERATIONS'
+      )[]
+    }
+    CreateBatchRequest: {
+      name: string
+      /** Format: uuid */
+      payerAccountId: string
+    }
+    CreatePaymentRequest: {
+      /** Format: uuid */
+      sourceAccountId: string
+      beneficiaryName: string
+      beneficiaryAccountReference: string
+      beneficiaryRoutingCode: string
+      amount: string
+    }
+    ReconciliationFinding: {
+      category?: string
+      severity?: string
+      resourceType?: string
+      /** Format: uuid */
+      resourceId?: string
+      /** Format: uuid */
+      operationId?: string
+      expectedFacts?: {
+        [key: string]: unknown
+      }
+      observedFacts?: {
+        [key: string]: unknown
+      }
+      /** Format: uuid */
+      exceptionId?: string
+    }
+    ReconciliationRunResult: {
+      /** Format: uuid */
+      runId?: string
+      /** Format: uuid */
+      organizationId?: string
+      /** Format: date-time */
+      completedAt?: string
+      checkedDomains?: string[]
+      skippedDomains?: string[]
+      /** Format: int32 */
+      findingCount?: number
+      findingCounts?: {
+        [key: string]: number
+      }
+      findings?: components['schemas']['ReconciliationFinding'][]
+    }
+    ResolveExceptionRequest: {
+      resolution: string
+      /** Format: uuid */
+      correctionJournalEntryId?: string
+    }
+    ReconciliationExceptionView: {
+      /** Format: uuid */
+      id?: string
+      category?: string
+      severity?: string
+      /** Format: uuid */
+      operationId?: string
+      /** Format: uuid */
+      organizationId?: string
+      expectedFactsJson?: string
+      observedFactsJson?: string
+      status?: string
+      /** Format: uuid */
+      assignedToCustomerId?: string
+      /** Format: uuid */
+      resolvedByCustomerId?: string
+      resolution?: string
+      /** Format: uuid */
+      correctionJournalEntryId?: string
+      /** Format: date-time */
+      detectedAt?: string
+      /** Format: date-time */
+      resolvedAt?: string
+    }
+    AssignExceptionRequest: {
+      /** Format: uuid */
+      assignedToCustomerId: string
+    }
+    RetryResult: {
+      /** Format: uuid */
+      eventId?: string
+      status?: string
+      /** Format: int32 */
+      previousAttemptCount?: number
+    }
+    AddMemberRequest: {
+      /** Format: email */
+      email: string
+      roles: (
+        | 'ORG_ADMIN'
+        | 'PAYROLL_MAKER'
+        | 'PAYROLL_APPROVER'
+        | 'PAYMENT_MAKER'
+        | 'PAYMENT_APPROVER'
+        | 'FINANCE_VIEWER'
+        | 'OPERATIONS'
+      )[]
+    }
+    MemberView: {
+      /** Format: uuid */
+      customerId?: string
+      displayName?: string
+      email?: string
+      roles?: (
+        | 'ORG_ADMIN'
+        | 'PAYROLL_MAKER'
+        | 'PAYROLL_APPROVER'
+        | 'PAYMENT_MAKER'
+        | 'PAYMENT_APPROVER'
+        | 'FINANCE_VIEWER'
+        | 'OPERATIONS'
+      )[]
+    }
+    GrantRoleRequest: {
+      /** @enum {string} */
+      role:
+        | 'ORG_ADMIN'
+        | 'PAYROLL_MAKER'
+        | 'PAYROLL_APPROVER'
+        | 'PAYMENT_MAKER'
+        | 'PAYMENT_APPROVER'
+        | 'FINANCE_VIEWER'
+        | 'OPERATIONS'
+    }
+    CreateAccountRequest: {
+      displayName: string
+    }
+    AccountView: {
+      /** Format: uuid */
+      id?: string
+      displayName?: string
+      status?: string
+      currency?: string
+      balance?: string
+      /** Format: date-time */
+      createdAt?: string
+    }
+    OperationResponse: {
+      /** Format: uuid */
+      operationId?: string
+      /** Format: uuid */
+      paymentId?: string
+      intentDigest?: string
+      externalStatus?: string
+      simulatorReference?: string
+      /** Format: int64 */
+      sequenceNo?: number
+    }
+    Callback: {
+      /** Format: uuid */
+      callbackId?: string
+      /** Format: uuid */
+      operationId?: string
+      /** Format: uuid */
+      paymentId?: string
+      intentDigest?: string
+      /** Format: int64 */
+      sequenceNo?: number
+      externalStatus?: string
+      simulatorReference?: string
+      /** Format: date-time */
+      occurredAt?: string
+    }
+    CallbackAck: {
+      /** Format: uuid */
+      callbackId?: string
+      result?: string
+    }
+    RegisterRequest: {
+      /** Format: email */
+      email: string
+      password: string
+      displayName: string
+    }
+    CustomerProfile: {
+      /** Format: uuid */
+      id?: string
+      email?: string
+      displayName?: string
+    }
+    LoginRequest: {
+      /** Format: email */
+      email: string
+      password: string
+    }
+    ItemView: {
+      /** Format: uuid */
+      id?: string
+      /** Format: int32 */
+      sequenceNumber?: number
+      employeeReference?: string
+      employeeName?: string
+      /** Format: uuid */
+      payeeAccountId?: string
+      amount?: string
+      status?: string
+      /** Format: int32 */
+      attemptCount?: number
+      /** Format: uuid */
+      transferId?: string
+      errorCode?: string
+      errorMessage?: string
+      /** Format: date-time */
+      completedAt?: string
+    }
+    PaymentPage: {
+      items?: components['schemas']['PaymentView'][]
+      /** Format: int32 */
+      page?: number
+      /** Format: int32 */
+      size?: number
+      /** Format: int32 */
+      total?: number
+    }
+    OperationSearchResult: {
+      resultType?: string
+      resultId?: string
+      status?: string
+      externalStatus?: string
+      /** Format: int64 */
+      amountMinor?: number
+      description?: string
+      correlationId?: string
+      /** Format: date-time */
+      occurredAt?: string
+    }
+    OutboxStatusView: {
+      /** Format: uuid */
+      id?: string
+      eventKey?: string
+      eventType?: string
+      aggregateType?: string
+      /** Format: uuid */
+      aggregateId?: string
+      /** Format: uuid */
+      actorCustomerId?: string
+      /** Format: uuid */
+      organizationId?: string
+      status?: string
+      /** Format: int32 */
+      attemptCount?: number
+      lastError?: string
+      /** Format: date-time */
+      createdAt?: string
+      /** Format: date-time */
+      deliveredAt?: string
+      correlationId?: string
+    }
+    OperationsMetrics: {
+      /** Format: int64 */
+      pendingClearing?: number
+      /** Format: int64 */
+      unknownClearing?: number
+      /** Format: int64 */
+      pendingEvents?: number
+      /** Format: int64 */
+      failedEvents?: number
+      /** Format: int64 */
+      openExceptions?: number
+      /** Format: date-time */
+      oldestPendingEventAt?: string
+      /** Format: int64 */
+      pendingFinancialEffects?: number
+      /** Format: date-time */
+      oldestPendingEffectAt?: string
+      /** Format: int64 */
+      unresolvedPayableMinor?: number
+      /** Format: int64 */
+      reserveBlockedSettlements?: number
+      /** Format: int64 */
+      retryingEvents?: number
+    }
+    AuditEventView: {
+      /** Format: uuid */
+      id?: string
+      /** Format: uuid */
+      actorCustomerId?: string
+      action?: string
+      resourceType?: string
+      /** Format: uuid */
+      resourceId?: string
+      correlationId?: string
+      /** Format: date-time */
+      occurredAt?: string
+    }
+    CsrfResponse: {
+      token?: string
+    }
+    TransactionPage: {
+      items?: components['schemas']['TransactionView'][]
+      nextCursor?: string
+    }
+    TransactionView: {
+      /** Format: uuid */
+      id?: string
+      direction?: string
+      amount?: string
+      currency?: string
+      /** Format: date-time */
+      createdAt?: string
+      status?: string
+      counterparty?: string
+    }
+    PostingView: {
+      account?: string
+      side?: string
+      amount?: string
+      currency?: string
+    }
+    TransactionDetail: {
+      /** Format: uuid */
+      id?: string
+      direction?: string
+      amount?: string
+      currency?: string
+      /** Format: date-time */
+      createdAt?: string
+      status?: string
+      postings?: components['schemas']['PostingView'][]
+      accountingExplanation?: string
+    }
+    ReconciliationResult: {
+      /** Format: uuid */
+      accountId?: string
+      authoritativeLedgerBalance?: string
+      projectedBalance?: string
+      matches?: boolean
+    }
+  }
+  responses: never
+  parameters: never
+  requestBodies: never
+  headers: never
+  pathItems: never
 }
-export type $defs = Record<string, never>;
+export type $defs = Record<string, never>
 export interface operations {
-    transfer: {
-        parameters: {
-            query?: never;
-            header: {
-                "Idempotency-Key": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TransferRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TransferReceipt"];
-                };
-            };
-        };
-    };
-    submitPayrollBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    rejectPayrollBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RejectBatchRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    listPayrollBatchItems: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ItemView"][];
-                };
-            };
-        };
-    };
-    addPayrollBatchItems: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddItemsRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    executePayrollBatch: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    approvePayrollBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    submit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                paymentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"];
-                };
-            };
-        };
-    };
-    reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                paymentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RejectPaymentRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"];
-                };
-            };
-        };
-    };
-    approve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                paymentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"];
-                };
-            };
-        };
-    };
-    listOrganizations: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OrganizationView"][];
-                };
-            };
-        };
-    };
-    createOrganization: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateOrganizationRequest"];
-            };
-        };
-        responses: {
-            /** @description Organization created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OrganizationView"];
-                };
-            };
-        };
-    };
-    listOrganizationPayrollBatches: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"][];
-                };
-            };
-        };
-    };
-    createPayrollBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateBatchRequest"];
-            };
-        };
-        responses: {
-            /** @description Draft payroll batch created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    list: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentPage"];
-                };
-            };
-        };
-    };
-    create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreatePaymentRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"];
-                };
-            };
-        };
-    };
-    runOrganizationFinancialReconciliation: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReconciliationRunResult"];
-                };
-            };
-        };
-    };
-    resolveOrganizationReconciliationException: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                exceptionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResolveExceptionRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReconciliationExceptionView"];
-                };
-            };
-        };
-    };
-    assignOrganizationReconciliationException: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                exceptionId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AssignExceptionRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReconciliationExceptionView"];
-                };
-            };
-        };
-    };
-    retryOrganizationDeadLetterEvent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                eventId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["RetryResult"];
-                };
-            };
-        };
-    };
-    listOrganizationMembers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"][];
-                };
-            };
-        };
-    };
-    addOrganizationMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddMemberRequest"];
-            };
-        };
-        responses: {
-            /** @description Organization member granted roles */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"];
-                };
-            };
-        };
-    };
-    suspendOrganizationMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                memberCustomerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"];
-                };
-            };
-        };
-    };
-    grantOrganizationMemberRole: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                memberCustomerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GrantRoleRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"];
-                };
-            };
-        };
-    };
-    reactivateOrganizationMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                memberCustomerId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"];
-                };
-            };
-        };
-    };
-    listOrganizationAccounts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountView"][];
-                };
-            };
-        };
-    };
-    openOrganizationAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAccountRequest"];
-            };
-        };
-        responses: {
-            /** @description Corporate account created with simulated opening funds */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountView"];
-                };
-            };
-        };
-    };
-    inquire: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                operationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OperationResponse"];
-                };
-            };
-        };
-    };
-    callback: {
-        parameters: {
-            query?: never;
-            header: {
-                "X-Clearing-Timestamp": string;
-                "X-Clearing-Signature": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["Callback"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CallbackAck"];
-                };
-            };
-        };
-    };
-    register: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegisterRequest"];
-            };
-        };
-        responses: {
-            /** @description Customer created and signed in */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CustomerProfile"];
-                };
-            };
-            /** @description Email address already registered */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CustomerProfile"];
-                };
-            };
-        };
-    };
-    logout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Session ended */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    login: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["LoginRequest"];
-            };
-        };
-        responses: {
-            /** @description Customer signed in */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CustomerProfile"];
-                };
-            };
-            /** @description Credentials were not recognized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CustomerProfile"];
-                };
-            };
-        };
-    };
-    list_1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountView"][];
-                };
-            };
-        };
-    };
-    create_1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateAccountRequest"];
-            };
-        };
-        responses: {
-            /** @description Account created with simulated opening funds */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountView"];
-                };
-            };
-        };
-    };
-    getPayrollBatch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batchId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["BatchView"];
-                };
-            };
-        };
-    };
-    recent: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"][];
-                };
-            };
-        };
-    };
-    get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                paymentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PaymentView"];
-                };
-            };
-        };
-    };
-    searchOrganizationOperations: {
-        parameters: {
-            query: {
-                query: string;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OperationSearchResult"][];
-                };
-            };
-        };
-    };
-    listOrganizationReconciliationExceptions: {
-        parameters: {
-            query?: {
-                status?: string;
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReconciliationExceptionView"][];
-                };
-            };
-        };
-    };
-    listOrganizationOutboxEvents: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OutboxStatusView"][];
-                };
-            };
-        };
-    };
-    getOrganizationOperationsMetrics: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OperationsMetrics"];
-                };
-            };
-        };
-    };
-    listOrganizationOperationsAuditHistory: {
-        parameters: {
-            query?: {
-                limit?: number;
-            };
-            header?: never;
-            path: {
-                organizationId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AuditEventView"][];
-                };
-            };
-        };
-    };
-    me: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CustomerProfile"];
-                };
-            };
-        };
-    };
-    csrf: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CsrfResponse"];
-                };
-            };
-        };
-    };
-    get_1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountView"];
-                };
-            };
-        };
-    };
-    list_2: {
-        parameters: {
-            query?: {
-                limit?: number;
-                cursor?: string;
-            };
-            header?: never;
-            path: {
-                accountId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TransactionPage"];
-                };
-            };
-        };
-    };
-    detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-                transferId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TransactionDetail"];
-                };
-            };
-        };
-    };
-    reconcile: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                accountId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReconciliationResult"];
-                };
-            };
-        };
-    };
-    revokeOrganizationMemberRole: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                organizationId: string;
-                memberCustomerId: string;
-                role: "ORG_ADMIN" | "PAYROLL_MAKER" | "PAYROLL_APPROVER" | "PAYMENT_MAKER" | "PAYMENT_APPROVER" | "FINANCE_VIEWER" | "OPERATIONS";
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberView"];
-                };
-            };
-        };
-    };
+  transfer: {
+    parameters: {
+      query?: never
+      header: {
+        'Idempotency-Key': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TransferRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['TransferReceipt']
+        }
+      }
+    }
+  }
+  submitPayrollBatch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  rejectPayrollBatch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RejectBatchRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  listPayrollBatchItems: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ItemView'][]
+        }
+      }
+    }
+  }
+  addPayrollBatchItems: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddItemsRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  executePayrollBatch: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  approvePayrollBatch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  submit: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        paymentId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView']
+        }
+      }
+    }
+  }
+  reject: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        paymentId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RejectPaymentRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView']
+        }
+      }
+    }
+  }
+  approve: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        paymentId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView']
+        }
+      }
+    }
+  }
+  listOrganizations: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OrganizationView'][]
+        }
+      }
+    }
+  }
+  createOrganization: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateOrganizationRequest']
+      }
+    }
+    responses: {
+      /** @description Organization created */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OrganizationView']
+        }
+      }
+    }
+  }
+  listOrganizationPayrollBatches: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView'][]
+        }
+      }
+    }
+  }
+  createPayrollBatch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateBatchRequest']
+      }
+    }
+    responses: {
+      /** @description Draft payroll batch created */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  list: {
+    parameters: {
+      query?: {
+        page?: number
+        size?: number
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentPage']
+        }
+      }
+    }
+  }
+  create: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreatePaymentRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView']
+        }
+      }
+    }
+  }
+  runOrganizationFinancialReconciliation: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ReconciliationRunResult']
+        }
+      }
+    }
+  }
+  resolveOrganizationReconciliationException: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        exceptionId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResolveExceptionRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ReconciliationExceptionView']
+        }
+      }
+    }
+  }
+  assignOrganizationReconciliationException: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        exceptionId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AssignExceptionRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ReconciliationExceptionView']
+        }
+      }
+    }
+  }
+  retryOrganizationDeadLetterEvent: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        eventId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['RetryResult']
+        }
+      }
+    }
+  }
+  listOrganizationMembers: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView'][]
+        }
+      }
+    }
+  }
+  addOrganizationMember: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddMemberRequest']
+      }
+    }
+    responses: {
+      /** @description Organization member granted roles */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView']
+        }
+      }
+    }
+  }
+  suspendOrganizationMember: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        memberCustomerId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView']
+        }
+      }
+    }
+  }
+  grantOrganizationMemberRole: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        memberCustomerId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GrantRoleRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView']
+        }
+      }
+    }
+  }
+  reactivateOrganizationMember: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        memberCustomerId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView']
+        }
+      }
+    }
+  }
+  listOrganizationAccounts: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AccountView'][]
+        }
+      }
+    }
+  }
+  openOrganizationAccount: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateAccountRequest']
+      }
+    }
+    responses: {
+      /** @description Corporate account created with simulated opening funds */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AccountView']
+        }
+      }
+    }
+  }
+  inquire: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        operationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OperationResponse']
+        }
+      }
+    }
+  }
+  callback: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Clearing-Timestamp': string
+        'X-Clearing-Signature': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['Callback']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['CallbackAck']
+        }
+      }
+    }
+  }
+  register: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegisterRequest']
+      }
+    }
+    responses: {
+      /** @description Customer created and signed in */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CustomerProfile']
+        }
+      }
+      /** @description Email address already registered */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CustomerProfile']
+        }
+      }
+    }
+  }
+  logout: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Session ended */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  login: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LoginRequest']
+      }
+    }
+    responses: {
+      /** @description Customer signed in */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CustomerProfile']
+        }
+      }
+      /** @description Credentials were not recognized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CustomerProfile']
+        }
+      }
+    }
+  }
+  list_1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AccountView'][]
+        }
+      }
+    }
+  }
+  create_1: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateAccountRequest']
+      }
+    }
+    responses: {
+      /** @description Account created with simulated opening funds */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AccountView']
+        }
+      }
+    }
+  }
+  getPayrollBatch: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        batchId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['BatchView']
+        }
+      }
+    }
+  }
+  recent: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView'][]
+        }
+      }
+    }
+  }
+  get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        paymentId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['PaymentView']
+        }
+      }
+    }
+  }
+  searchOrganizationOperations: {
+    parameters: {
+      query: {
+        query: string
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OperationSearchResult'][]
+        }
+      }
+    }
+  }
+  listOrganizationReconciliationExceptions: {
+    parameters: {
+      query?: {
+        status?: string
+        limit?: number
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ReconciliationExceptionView'][]
+        }
+      }
+    }
+  }
+  listOrganizationOutboxEvents: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OutboxStatusView'][]
+        }
+      }
+    }
+  }
+  getOrganizationOperationsMetrics: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['OperationsMetrics']
+        }
+      }
+    }
+  }
+  listOrganizationOperationsAuditHistory: {
+    parameters: {
+      query?: {
+        limit?: number
+      }
+      header?: never
+      path: {
+        organizationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AuditEventView'][]
+        }
+      }
+    }
+  }
+  me: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CustomerProfile']
+        }
+      }
+    }
+  }
+  csrf: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['CsrfResponse']
+        }
+      }
+    }
+  }
+  get_1: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        accountId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['AccountView']
+        }
+      }
+    }
+  }
+  list_2: {
+    parameters: {
+      query?: {
+        limit?: number
+        cursor?: string
+      }
+      header?: never
+      path: {
+        accountId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['TransactionPage']
+        }
+      }
+    }
+  }
+  detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        accountId: string
+        transferId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['TransactionDetail']
+        }
+      }
+    }
+  }
+  reconcile: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        accountId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['ReconciliationResult']
+        }
+      }
+    }
+  }
+  revokeOrganizationMemberRole: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        organizationId: string
+        memberCustomerId: string
+        role:
+          | 'ORG_ADMIN'
+          | 'PAYROLL_MAKER'
+          | 'PAYROLL_APPROVER'
+          | 'PAYMENT_MAKER'
+          | 'PAYMENT_APPROVER'
+          | 'FINANCE_VIEWER'
+          | 'OPERATIONS'
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          '*/*': components['schemas']['MemberView']
+        }
+      }
+    }
+  }
 }

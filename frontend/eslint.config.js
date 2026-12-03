@@ -7,7 +7,16 @@ import { defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
-  { ignores: ['dist', 'src/components/ui', 'src/generated', '**/*.d.ts', 'src/routeTree.gen.ts', 'playwright-report'] },
+  {
+    ignores: [
+      'dist',
+      'src/components/ui',
+      'src/generated',
+      '**/*.d.ts',
+      'src/routeTree.gen.ts',
+      'playwright-report',
+    ],
+  },
   {
     extends: [
       js.configs.recommended,

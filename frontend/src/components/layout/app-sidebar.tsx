@@ -16,10 +16,16 @@ export function AppSidebar({ workspace }: { workspace: Workspace }) {
   return (
     <Sidebar collapsible={collapsible} variant={variant}>
       <SidebarHeader>
-        <AppTitle name={workspace.name} description={workspace.description} icon={workspace.icon} />
+        <AppTitle
+          name={workspace.name}
+          description={workspace.description}
+          icon={workspace.icon}
+        />
       </SidebarHeader>
       <SidebarContent role='navigation' aria-label='Main navigation'>
-        {workspace.groups.map((props) => <NavGroup key={props.title} {...props} />)}
+        {workspace.groups.map((props) => (
+          <NavGroup key={props.title} {...props} />
+        ))}
       </SidebarContent>
       <SidebarFooter>
         <NavUser identity={workspace.identity} signOut={workspace.signOut} />

@@ -93,6 +93,8 @@ Playwright 会检查注册、开户、CSRF、转账失败、提交后响应丢�
 
 正式教材只能在 P5 工程最终验收后开始。教材必须固定源码提交、引用真实代码、标注未运行的场景，并以完整 PDF 渲染和逐页视觉检查作为出版验收。
 
+生产构建与同源代理配置见 [前端运行说明](frontend/README.md)。
+
 ## Bank of Anthos 来源
 
 LedgerCore 受 [Google Cloud Bank of Anthos](https://github.com/GoogleCloudPlatform/bank-of-anthos) 启发，但独立实现，未从上游复制代码；项目与 Google 无关联或背书。只在未来实际复用代码时按 Apache License 2.0 保留来源和通知。审计细节与固定上游提交见 [Bank of Anthos 审计](backend/docs/upstream/BANK-OF-ANTHOS-REVIEW.md)。

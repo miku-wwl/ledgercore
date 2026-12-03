@@ -22,7 +22,18 @@ export default defineConfig({
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     silent: 'passed-only',
     unstubEnvs: true,
-    browser: { enabled: true, provider: playwright(), instances: [{ browser: 'chromium' }] },
-    coverage: { exclude: ['src/components/ui/**', 'src/routeTree.gen.ts', 'src/test-utils/**', 'src/routes/**'] },
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      instances: [{ browser: 'chromium' }],
+    },
+    coverage: {
+      exclude: [
+        'src/components/ui/**',
+        'src/routeTree.gen.ts',
+        'src/test-utils/**',
+        'src/routes/**',
+      ],
+    },
   },
 })

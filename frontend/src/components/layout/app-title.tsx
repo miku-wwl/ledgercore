@@ -7,7 +7,11 @@ import {
 } from '@/components/ui/sidebar'
 import type { Workspace } from './types'
 
-export function AppTitle({ name, description, icon: Icon }: Pick<Workspace, 'name' | 'description' | 'icon'>) {
+export function AppTitle({
+  name,
+  description,
+  icon: Icon,
+}: Pick<Workspace, 'name' | 'description' | 'icon'>) {
   const { setOpenMobile } = useSidebar()
   return (
     <SidebarMenu>
