@@ -15,7 +15,9 @@ python manual/tools/extract_source.py
 python manual/tools/make_figures.py
 node manual/tools/render_svgs.mjs
 python manual/tools/build_book.py
-````build_book.py` 从 `book.json` 顺序读取 20 份 Markdown 章节，载入代码节选、机制图和实际截图，生成目录、可点击书签、页码和来源链接。
+```
+
+`build_book.py` 从 `book.json` 顺序读取 20 份 Markdown 章节，载入代码节选、机制图和实际截图，生成目录、可点击书签、页码和来源链接。
 
 界面截图重抓脚本见 `manual/tools/capture_screenshots.mjs`。它要求本地 LedgerCore 在 8080、Vite 在 5173，连接一次性 PostgreSQL 数据库；通过真实浏览器操作保存实际 UI。响应丢失场景会先确认服务端返回成功，再丢弃返回浏览器的响应。截图清单和运行环境记录在 `manual/assets/screenshots/capture-manifest.json`。
 

@@ -2,13 +2,19 @@
 
 LedgerCore 是一款 NZD 单币种模拟银行应用，用来学习 Java 全栈工程、复式记账与 PostgreSQL 交易一致性。它只处理模拟资金，不连接真实账户、银行或支付网络。
 
-本项目采用 main-only 工作流：P0–P6 的开发、测试、修复、提交和教材出版都直接在 main 完成；不创建其他分支、worktree 或 PR。
+## 版本与学习入口
+
+| 基线 | 内容 | 入口 |
+|---|---|---|
+| V2 产品 | 2026-12-03 产品冻结版使用 Shadcn Admin 前端，固定于 `26f58a17c6e4503a8b64f0612c1e7e1e819ce6c1`。 | [产品冻结 Release](https://github.com/miku-wwl/ledgercore/releases/tag/product-freeze-2026-12-03) · [对应 CI](https://github.com/miku-wwl/ledgercore/actions/runs/47054640696) |
+| V2 教材与 E12 研究 | Round 4 教材 180 页。教材引用与 E12 `ACCEPTED_WITH_NONBLOCKING_LIMITATIONS` 固定在应用提交 `2c25ef459f2e49bcc1a8b237a1a652d7c205fbcd`。 | [V2 PDF](manual/dist/LedgerCore-V2-Enterprise-Banking-Reliability-Engineering.pdf) · [构建说明](manual/v2/README.md) · [出版清单](manual/v2/PUBLICATION-MANIFEST.md) · [E12 Source Freeze](docs/v2/E12-SOURCE-FREEZE.md) |
+| V1 历史基线 | P0–P6 的应用验收与 46 页教材，固定应用源码为 `484b9ad1c70ba052849ee1a40e15e35b6d888c12`。 | [V1 PDF](manual/dist/LedgerCore-Enterprise-Java-Fullstack-Engineering.pdf) · [构建说明](manual/README.md) · [P0–P6 工程状态](backend/docs/engineering/IMPLEMENTATION-STATUS.md) |
+
+产品冻结晚于 E12，并包含前端、恢复流程与测试调整。引用 E12 的样本、实验条件或结论时，请使用其固定源码与原始证据。[Round 4 验收与限制](docs/v2/E12-ACCEPTANCE.md)、[实验入口](docs/v2/REPRODUCE.md)和 [evidence](evidence/) 记录了该基线的适用范围。
 
 ## 业务范围
 
-MVP 目标包括注册登录、模拟账户管理、账户余额、明确来源的模拟初始资金、内部转账、不可变双重记账、交易历史、持久幂等、并发扣款保护、事务回滚、余额对账、账户所有权授权和 React Dashboard。所有页面持续显示模拟银行用途。
-
-不包括真实资金或银行账户、支付网关、外部结算、外汇、贷款、信用卡、利息、金融监管认证、区块链、AI、Kubernetes、Terraform 或无业务需要的微服务。
+个人银行包括注册登录、模拟账户、初始资金、内部转账、账本、交易历史、持久幂等和余额对账。V2 加入组织账户、支付审批、批量薪资、清算模拟器，以及用于查看异常、清算和对账状态的运营控制台。业务能力与设计边界见 [V2 架构](docs/v2/ARCHITECTURE.md)和 [领域不变量](docs/v2/DOMAIN-INVARIANTS.md)。
 
 ## 工程方向
 
@@ -19,8 +25,6 @@ MVP 目标包括注册登录、模拟账户管理、账户余额、明确来源�
 | 安全与 API | Spring Security、Bean Validation、springdoc-openapi 3.0.3 |
 | 前端 | React 19、TypeScript、Vite、shadcn/ui、Tailwind CSS、TanStack Query |
 | 验证 | JUnit、Mockito、真实 PostgreSQL 集成测试、Spring Modulith、Playwright、GitHub Actions |
-
-Spring Boot 4.0.9、Spring Modulith 2.0.8、业务 HTTP API 和 React 前端已通过本机及 main CI 验证。P5 使用真实 PostgreSQL 和 Chromium Playwright 完成最终验收；固定应用源码基线 `484b9ad1c70ba052849ee1a40e15e35b6d888c12` 的 `verify` 与 Maven OSV 扫描均通过。P6 中文教材已完成出版验收：20 章、22 幅原创 SVG、12 张真实 UI 截图和 46 页 PDF，见 [教材说明](manual/README.md) 与 [编辑验收记录](manual/reference/EDITORIAL-ACCEPTANCE.md)。
 
 ## 账务模型
 
@@ -36,15 +40,15 @@ Spring Boot 4.0.9、Spring Modulith 2.0.8、业务 HTTP API 和 React 前端已�
 - 来源地图：[SOURCE-MAP](backend/docs/engineering/SOURCE-MAP.md)
 - 上游：[Bank of Anthos 审计](backend/docs/upstream/BANK-OF-ANTHOS-REVIEW.md)、[EchoCase 参考审查](backend/docs/upstream/ECHOCASE-REFERENCE-REVIEW.md)
 
-## 当前状态
+## V2 工程证据
 
-P0–P5 已完成；P6 教材 PDF 已完成出版与视觉验收。阶段状态及 main CI 证据见 [IMPLEMENTATION-STATUS](backend/docs/engineering/IMPLEMENTATION-STATUS.md)。应用包含精确分币金额、明确资金来源的复式账本、原子内部转账、稳定顺序账户行锁、持久幂等回执、安全会话、账户/历史/对账 API，以及刷新后恢复未知结果的 React 流程。P5 的 42 项 Maven 回归、全新 PostgreSQL 18.7 数据库验收、前端构建/lint、OpenAPI 类型无漂移和 Chromium E2E 均通过；GitHub Actions `verify` 与 OSV Maven 扫描通过，见 [run 43377985041](https://github.com/miku-wwl/ledgercore/actions/runs/43377985041)。
-
-阶段状态、P5 安全审查与合成查询计划实验见 [IMPLEMENTATION-STATUS](backend/docs/engineering/IMPLEMENTATION-STATUS.md)、[P5 Security Review](backend/docs/security/P5-SECURITY-REVIEW.md) 和 [P5 性能实验](backend/docs/performance/P5-PERFORMANCE-EXPERIMENT.md)。
+- [Round 1–4 状态及验收矩阵](docs/v2/STATUS.md)和 [Round 4 交付记录](docs/v2/ROUND-4-HANDOFF.md)
+- [E3 性能数据、查询计划与条件](evidence/e3/)和 [P5 历史性能实验](backend/docs/performance/P5-PERFORMANCE-EXPERIMENT.md)
+- [Round 2](evidence/round2/)、[Round 3](evidence/round3/)和 [Round 4](evidence/round4/) 原始工程证据
 
 ### 本地运行与验证
 
-需要 Java 21 和 PostgreSQL。先创建本地角色与数据库，再设置连接环境变量；Flyway 会在启动时执行当前版本的 V1–V4 迁移。
+需要 Java 21 和 PostgreSQL。先创建本地角色与数据库，再设置连接环境变量；Flyway 在启动时执行待应用迁移。产品冻结版的银行端迁移为 V1–V15，清算模拟器为 V1–V5。
 
 ```powershell
 psql -U postgres -c "CREATE ROLE ledgercore LOGIN PASSWORD 'choose-a-local-password';"
@@ -90,8 +94,6 @@ pnpm test:e2e
 ```
 
 Playwright 会检查注册、开户、CSRF、转账失败、提交后响应丢失与原键恢复、历史分页、账本对账、跨客户 404、登出/登录及窄屏布局。
-
-正式教材只能在 P5 工程最终验收后开始。教材必须固定源码提交、引用真实代码、标注未运行的场景，并以完整 PDF 渲染和逐页视觉检查作为出版验收。
 
 生产构建与同源代理配置见 [前端运行说明](frontend/README.md)。
 
